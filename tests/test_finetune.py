@@ -2,6 +2,7 @@
 
 import datetime as dt
 import json
+import re
 import zipfile
 from decimal import Decimal
 from pathlib import Path
@@ -498,8 +499,47 @@ def test_notebook_is_valid_and_uses_train_config() -> None:
         "resume_from_checkpoint",
         "convert_hf_to_gguf.py",
         "--mmproj",
+        # раскладка GGUF как у официальной qwen3.5 в Ollama (320 тензоров): без склейки и без MTP
+        "LLAMA_CPP_PIN",
+        "_SHARED_INPUT_MERGES = ()",
+        "--no-mtp",
+        "(320, 298)",
+        # Colab догружает файлы в Drive в фоне: дождаться загрузки до конца
+        "drive.flush_and_unmount()",
     ):
         assert needle in code, needle
+    for cell in nb["cells"]:
+        if cell["cell_type"] == "code":
+            assert not cell.get("outputs"), "ноутбук хранится без вывода"
+
+
+def test_cpu_export_notebook_matches_main_export() -> None:
+    """Экспорт без GPU: слияние peft на CPU и та же раскладка GGUF, что в основном ноутбуке."""
+    main = json.loads((ROOT / "notebooks" / "finetune_qwen35_2b.ipynb").read_text(encoding="utf-8"))
+    nb = json.loads((ROOT / "notebooks" / "export_cpu_qwen35_2b.ipynb").read_text(encoding="utf-8"))
+    code = "\n".join("".join(c["source"]) for c in nb["cells"] if c["cell_type"] == "code")
+    main_code = "\n".join("".join(c["source"]) for c in main["cells"] if c["cell_type"] == "code")
+    for needle in (
+        "PeftModel.from_pretrained",
+        "merge_and_unload()",
+        "!= 186",  # все матрицы lora_B адаптера легли на модель
+        "_SHARED_INPUT_MERGES = ()",
+        "--no-mtp",
+        "(320, 298)",
+        "drive.flush_and_unmount()",
+        '"transformers==5.2.0"',  # те же версии, что при обучении
+        '"peft==0.21.2"',
+    ):
+        assert needle in code, needle
+    assert "unsloth import" not in code  # без GPU Unsloth не работает
+    pin = re.search(r'LLAMA_CPP_PIN = "([0-9a-f]{40})"', code)
+    assert pin and pin.group(1) in main_code  # один и тот же коммит llama.cpp
+    train = yaml.safe_load(
+        (ROOT / "configs" / "finetune" / "train_v1.yaml").read_text(encoding="utf-8")
+    )
+    assert f'RUN_NAME = "{train["run_name"]}"' in code
+    assert f'NAME = "{train["export"]["name"]}"' in code
+    assert f'BASE = "{train["model"]["base"]}"' in code
     for cell in nb["cells"]:
         if cell["cell_type"] == "code":
             assert not cell.get("outputs"), "ноутбук хранится без вывода"
