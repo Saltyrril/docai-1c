@@ -1,0 +1,182 @@
+{
+  "steps": 150,
+  "train_loss_first_last": [
+    0.12996704876422882,
+    0.004377617035061121
+  ],
+  "eval_loss": [
+    [
+      50,
+      0.010379798710346222
+    ],
+    [
+      100,
+      0.006399344187229872
+    ],
+    [
+      150,
+      0.006070583593100309
+    ]
+  ],
+  "train_config": {
+    "run_name": "qwen35-2b-sft_v1",
+    "seed": 42,
+    "model": {
+      "base": "unsloth/Qwen3.5-2B",
+      "load_in_4bit": false,
+      "max_seq_length": 6144
+    },
+    "lora": {
+      "r": 16,
+      "alpha": 16,
+      "dropout": 0.0,
+      "finetune_vision_layers": false,
+      "finetune_language_layers": true,
+      "finetune_attention_modules": true,
+      "finetune_mlp_modules": true
+    },
+    "train": {
+      "batch_size": 1,
+      "grad_accum": 8,
+      "max_steps": 150,
+      "learning_rate": 0.0001,
+      "lr_scheduler": "cosine",
+      "warmup_steps": 10,
+      "weight_decay": 0.01,
+      "optim": "adamw_8bit",
+      "gradient_checkpointing": "unsloth",
+      "save_steps": 10,
+      "save_total_limit": 3,
+      "eval_examples": 48,
+      "eval_steps": 50,
+      "time_budget_min": 150
+    },
+    "data": {
+      "train_only_on_responses": true,
+      "n_train": null,
+      "drop_text_examples": false
+    },
+    "export": {
+      "name": "docai-qwen35-2b-ft",
+      "model_outtype": "q8_0",
+      "mmproj_outtype": "f16"
+    }
+  },
+  "dataset": {
+    "name": "sft_v1",
+    "git_commit": "512625a",
+    "counts": {
+      "train": {
+        "examples": 1200,
+        "documents": 1102,
+        "by_kind": {
+          "clean": 301,
+          "photo": 300,
+          "scan": 299,
+          "text": 300
+        },
+        "by_doc_type": {
+          "act": 166,
+          "bill": 251,
+          "torg12": 238,
+          "upd": 367,
+          "vat_invoice": 178
+        },
+        "multipage_parts": 196,
+        "with_generator_errors": 68,
+        "from_feedback": 0,
+        "target_chars_mean": 1629.1,
+        "target_chars_max": 5903,
+        "prompt_chars_max": 8483
+      },
+      "val": {
+        "examples": 100,
+        "documents": 92,
+        "by_kind": {
+          "clean": 25,
+          "photo": 25,
+          "scan": 25,
+          "text": 25
+        },
+        "by_doc_type": {
+          "act": 11,
+          "bill": 23,
+          "torg12": 18,
+          "upd": 39,
+          "vat_invoice": 9
+        },
+        "multipage_parts": 16,
+        "with_generator_errors": 7,
+        "from_feedback": 0,
+        "target_chars_mean": 1551.8,
+        "target_chars_max": 4886,
+        "prompt_chars_max": 7436
+      }
+    }
+  },
+  "train_examples_used": 1199,
+  "quick_check": [
+    {
+      "id": "00260_bill_text_doc",
+      "valid_json": true,
+      "exact": true,
+      "seconds": 43.0
+    },
+    {
+      "id": "00107_torg12_scan_p2",
+      "valid_json": true,
+      "exact": true,
+      "seconds": 9.2
+    },
+    {
+      "id": "00374_upd_photo_p2",
+      "valid_json": true,
+      "exact": false,
+      "seconds": 9.5
+    }
+  ],
+  "training_versions": {
+    "unsloth": "2026.11.7",
+    "unsloth_zoo": "2026.11.7",
+    "transformers": "5.2.0",
+    "trl": "0.22.2",
+    "peft": "0.21.2",
+    "torch": "2.8.0",
+    "accelerate": "1.15.0"
+  },
+  "name": "docai-qwen35-2b-ft",
+  "base_model": "unsloth/Qwen3.5-2B",
+  "base_sha256": "aa33250c4fc64891ddfaba3a314fd9542ea371843c387178b425fbcc5ed680b1",
+  "adapter_sha256": "53adcb3a2ef037c5cc21cab7fa86184f6ef374a90361f70de583a8f58f0218e6",
+  "exported_by": "finetune_export_local.py: PEFT bf16 CPU + llama.cpp",
+  "versions": {
+    "transformers": "5.23.0",
+    "peft": "0.21.2",
+    "torch": "2.15.0",
+    "accelerate": "1.16.0",
+    "huggingface_hub": "2.4.0"
+  },
+  "llama_cpp_commit": "5f837145d86ecc62333f3b83835c64275fdaa90e",
+  "gguf": {
+    "docai-qwen35-2b-ft.Q8_0.gguf": {
+      "architecture": "qwen35",
+      "file_type": 7,
+      "projector_type": null,
+      "tensors": 320
+    },
+    "docai-qwen35-2b-ft.mmproj-f16.gguf": {
+      "architecture": "clip",
+      "file_type": 1,
+      "projector_type": "qwen3vl_merger",
+      "tensors": 298
+    }
+  },
+  "sha256": {
+    "docai-qwen35-2b-ft.Q8_0.gguf": "8674fb3cc4f3f96503d35c486b8c6b5de77642f89c40dd0b8ed893948eea3dbb",
+    "docai-qwen35-2b-ft.mmproj-f16.gguf": "77d7cb2a85629bfeee146d43be07cc54394926e9aeb0822cd7a820b360817289"
+  },
+  "sizes": {
+    "docai-qwen35-2b-ft.Q8_0.gguf": 2012012384,
+    "docai-qwen35-2b-ft.mmproj-f16.gguf": 668226592
+  }
+}

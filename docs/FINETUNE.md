@@ -85,9 +85,41 @@ uv run docai finetune build
 
 Чтобы обучение прошло быстрее или меньше, поменяйте в разделе 1 ноутбука строку `OVERRIDES`, например `OVERRIDES = {"train": {"max_steps": 100}}` (800 примеров вместо 1200). Делайте это только до начала обучения или вместе со сбросом: от числа шагов зависит график learning rate, и продолжать старый чекпоинт с другим числом шагов нельзя.
 
-## Нет GPU: экспорт на процессоре
+## Локальный экспорт готового адаптера на CPU
 
-Для экспорта GPU не нужен: слияние адаптера с весами и конвертация идут на процессоре. Если обучение закончено (в Drive есть `docai-finetune/runs/qwen35-2b-sft_v1/adapter/adapter_model.safetensors`), а Colab не даёт GPU, используйте `notebooks/export_cpu_qwen35_2b.ipynb`.
+Если обучение завершилось, используйте локальный экспорт (D79). Нужны исходные
+веса `unsloth/Qwen3.5-2B` вместе с JSON, Jinja и TXT из того же репозитория,
+`adapter_model.safetensors` и `adapter_config.json` из папки `runs/qwen35-2b-sft_v1/adapter`,
+`log_history.json` из папки запуска и `export_info.json` первого экспорта.
+Сохраните старый отчёт под именем `export_info.previous.json`.
+Для сверки формата нужна официальная модель `qwen3.5:2b-q8_0` в хранилище Ollama.
+Если она ещё не скачана, выполните `ollama pull qwen3.5:2b-q8_0`.
+
+Из корня проекта в PowerShell:
+
+```powershell
+$llama = "data/finetune/llama.cpp"
+git init $llama
+git -C $llama fetch --depth 1 https://github.com/ggml-org/llama.cpp.git 5f837145d86ecc62333f3b83835c64275fdaa90e
+git -C $llama checkout --detach FETCH_HEAD
+$run = "data/finetune/adapter/qwen35-2b-sft_v1"
+uv run --with peft==0.21.2 python scripts/finetune_export_local.py `
+  --base-dir data/finetune/base/unsloth--Qwen3.5-2B `
+  --adapter-dir $run --llama-cpp $llama `
+  --log-history "$run/log_history.json" --previous-export "$run/export_info.previous.json"
+.\scripts\finetune_install.ps1
+```
+
+Скрипт сверяет SHA-256 базовых весов, вливает 186 ненулевых матриц LoRA на CPU
+и сверяет раскладку обоих GGUF с официальной моделью. Готовые файлы появляются
+в `data/models/docai-qwen35-2b-ft` после проверок, вместе с `Modelfile` и
+`export_info.json`. Промежуточные слитые веса удаляются при выходе из скрипта.
+По умолчанию берётся `OLLAMA_MODELS` или `~/.ollama/models`. Для нестандартного
+хранилища передайте `--ollama-models`, для другого каталога экспорта — `--out`.
+
+## Запасной экспорт на CPU в Colab
+
+Если локально не удаётся получить базовые веса, используйте `notebooks/export_cpu_qwen35_2b.ipynb` с готовым адаптером.
 
 1. Загрузите `export_cpu_qwen35_2b.ipynb` в папку `docai-finetune` в Google Drive и откройте его в Colab: «Открыть с помощью» → «Google Colaboratory».
 2. «Среда выполнения» → «Сменить среду выполнения» → **CPU** → «Сохранить». Если Colab предлагает «Подключиться без ускорителя (GPU)», нажмите эту кнопку — это то же самое.
@@ -104,12 +136,12 @@ uv run docai finetune build
 
 Результат тот же, что у разделов 10–12 основного ноутбука, дальше — шаг 5. Слияние идёт обычными `transformers` + `peft` (без Unsloth), версии — как при обучении. Ноутбук проверяет, что адаптер лёг на модель целиком: у этой LoRA 186 матриц `lora_B`, и все ненулевые. Если бы имена слоёв не совпали, `peft` оставил бы их нулевыми, и получилась бы базовая модель. Путь проверен локально на модели той же структуры: `peft` находит ровно 16 819 200 обучаемых параметров, как Unsloth при обучении, а после конвертации получается 320 тензоров с именами и размерами официальной модели.
 
-## Шаг 5. Скачать и подключить к Ollama
+## Шаг 5. Подключить к Ollama
 
-1. В Google Drive откройте `docai-finetune/export/docai-qwen35-2b-ft`. Там четыре файла: `docai-qwen35-2b-ft.Q8_0.gguf` (≈ 1,9 ГБ), `docai-qwen35-2b-ft.mmproj-f16.gguf` (≈ 0,65 ГБ), `Modelfile`, `export_info.json`.
-2. Выделите все четыре (Ctrl+A) → правая кнопка → «Скачать». Drive упакует их в zip; для больших файлов он предупредит «Не удалось проверить файл на вирусы» → «Всё равно скачать».
-3. Распакуйте архив в `C:\DOCai-1c\data\models\docai-qwen35-2b-ft\` — четыре файла должны лежать прямо в этой папке. Папка `data\` в git не попадает.
-4. Убедитесь, что Ollama запущена (значок в трее), и выполните из корня репозитория:
+После локального экспорта файлы уже лежат в `data/models/docai-qwen35-2b-ft`.
+После экспорта в Colab скачайте из `docai-finetune/export/docai-qwen35-2b-ft`
+оба GGUF, `Modelfile` и `export_info.json` и поместите их в тот же каталог.
+Запустите Ollama и выполните из корня репозитория:
 
 ```powershell
 .\scripts\finetune_install.ps1
