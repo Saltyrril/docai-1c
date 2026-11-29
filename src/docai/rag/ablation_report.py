@@ -522,10 +522,22 @@ def render(
     n_ans = sum(1 for q in questions if q["route"] != "none")
     n_none = sum(1 for q in questions if q["route"] == "none")
     n_gold = result["questions_with_gold"]
+    assisted = any(q.get("author", "owner") != "owner" for q in questions)
     title = (
-        "оценка RAG на 200 вопросах P18" if qset == "p18" else "оценка RAG на вопросах владельца"
+        "оценка RAG на 200 вопросах P18"
+        if qset == "p18"
+        else "оценка RAG на дополнительных вопросах"
+        if assisted
+        else "оценка RAG на вопросах владельца"
     )
     L: list[str] = [f"# P20: {title}", ""]
+    if qset != "p18" and assisted:
+        L += [
+            "Набор подготовлен ассистентом по корпусу до прогона. Это дополнительная "
+            "синтетическая проверка, а не независимые вопросы владельца. "
+            "Параметры конвейера по этому набору не подбирались.",
+            "",
+        ]
     L += [
         f"Вопросов: {len(questions)} (с ответом {n_ans}, без ответа {n_none}); "
         f"для оценки поиска — {n_gold} вопросов с эталонными источниками (маршрут rag). "

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" width="560" height="400" role="img" aria-label="Надёжность уверенности: p22_base_08b_q8">
+<style>.bg{fill:#fcfcfb}.bar{fill:#2a78d6}.grid{stroke:#e4e3df;stroke-width:1}.axis{stroke:#8a8984;stroke-width:1}.diag{stroke:#52514e;stroke-width:1.5;stroke-dasharray:5 4;fill:none}.t{fill:#0b0b0b;font:13px sans-serif}.s{fill:#52514e;font:11px sans-serif}@media (prefers-color-scheme: dark){.bg{fill:#1a1a19}.bar{fill:#3987e5}.grid{stroke:#383835}.axis{stroke:#8a8984}.diag{stroke:#c3c2b7}.t{fill:#f0efec}.s{fill:#c3c2b7}}</style>
+<rect class="bg" width="560" height="400"/>
+<text class="t" x="56" y="24">Надёжность уверенности: p22_base_08b_q8</text>
+<line class="grid" x1="56" x2="540" y1="328.0" y2="328.0"/>
+<text class="s" x="48" y="332.0" text-anchor="end">0,00</text>
+<line class="grid" x1="56" x2="540" y1="257.0" y2="257.0"/>
+<text class="s" x="48" y="261.0" text-anchor="end">0,25</text>
+<line class="grid" x1="56" x2="540" y1="186.0" y2="186.0"/>
+<text class="s" x="48" y="190.0" text-anchor="end">0,50</text>
+<line class="grid" x1="56" x2="540" y1="115.0" y2="115.0"/>
+<text class="s" x="48" y="119.0" text-anchor="end">0,75</text>
+<line class="grid" x1="56" x2="540" y1="44.0" y2="44.0"/>
+<text class="s" x="48" y="48.0" text-anchor="end">1,00</text>
+<path class="bar" d="M57.0,328.0 V296.9 Q57.0,292.9 61.0,292.9 H99.4 Q103.4,292.9 103.4,296.9 V328.0 Z"><title>уверенность 0.0–0.1: полей 1636, верных 12%, средняя уверенность 0.02</title></path>
+<text class="s" x="80.2" y="358.0" text-anchor="middle">1636</text>
+<path class="bar" d="M105.4,328.0 V281.1 Q105.4,277.1 109.4,277.1 H147.8 Q151.8,277.1 151.8,281.1 V328.0 Z"><title>уверенность 0.1–0.2: полей 106, верных 18%, средняя уверенность 0.18</title></path>
+<text class="s" x="128.6" y="358.0" text-anchor="middle">106</text>
+<path class="bar" d="M153.8,328.0 V276.5 Q153.8,272.5 157.8,272.5 H196.2 Q200.2,272.5 200.2,276.5 V328.0 Z"><title>уверенность 0.2–0.3: полей 1475, верных 20%, средняя уверенность 0.23</title></path>
+<text class="s" x="177.0" y="358.0" text-anchor="middle">1475</text>
+<path class="bar" d="M202.2,328.0 V150.2 Q202.2,146.2 206.2,146.2 H244.6 Q248.6,146.2 248.6,150.2 V328.0 Z"><title>уверенность 0.3–0.4: полей 139, верных 64%, средняя уверенность 0.33</title></path>
+<text class="s" x="225.4" y="358.0" text-anchor="middle">139</text>
+<path class="bar" d="M250.6,328.0 V270.1 Q250.6,266.1 254.6,266.1 H293.0 Q297.0,266.1 297.0,270.1 V328.0 Z"><title>уверенность 0.4–0.5: полей 574, верных 22%, средняя уверенность 0.45</title></path>
+<text class="s" x="273.8" y="358.0" text-anchor="middle">574</text>
+<path class="bar" d="M299.0,328.0 V224.2 Q299.0,220.2 303.0,220.2 H341.4 Q345.4,220.2 345.4,224.2 V328.0 Z"><title>уверенность 0.5–0.6: полей 166, верных 38%, средняя уверенность 0.53</title></path>
+<text class="s" x="322.2" y="358.0" text-anchor="middle">166</text>
+<path class="bar" d="M347.4,328.0 V280.2 Q347.4,276.2 351.4,276.2 H389.8 Q393.8,276.2 393.8,280.2 V328.0 Z"><title>уверенность 0.6–0.7: полей 1887, верных 18%, средняя уверенность 0.63</title></path>
+<text class="s" x="370.6" y="358.0" text-anchor="middle">1887</text>
+<path class="bar" d="M395.8,328.0 V117.6 Q395.8,113.6 399.8,113.6 H438.2 Q442.2,113.6 442.2,117.6 V328.0 Z"><title>уверенность 0.7–0.8: полей 49, верных 76%, средняя уверенность 0.75</title></path>
+<text class="s" x="419.0" y="358.0" text-anchor="middle">49</text>
+<path class="bar" d="M444.2,328.0 V144.9 Q444.2,140.9 448.2,140.9 H486.6 Q490.6,140.9 490.6,144.9 V328.0 Z"><title>уверенность 0.8–0.9: полей 472, верных 66%, средняя уверенность 0.84</title></path>
+<text class="s" x="467.4" y="358.0" text-anchor="middle">472</text>
+<path class="bar" d="M492.6,328.0 V124.5 Q492.6,120.5 496.6,120.5 H535.0 Q539.0,120.5 539.0,124.5 V328.0 Z"><title>уверенность 0.9–1.0: полей 3700, верных 73%, средняя уверенность 0.97</title></path>
+<text class="s" x="515.8" y="358.0" text-anchor="middle">3700</text>
+<path class="diag" d="M56,328 L540,44"/>
+<line class="axis" x1="56" x2="540" y1="328" y2="328"/>
+<text class="s" x="56.0" y="344.0" text-anchor="middle">0,0</text>
+<text class="s" x="298.0" y="344.0" text-anchor="middle">0,5</text>
+<text class="s" x="540.0" y="344.0" text-anchor="middle">1,0</text>
+<text class="s" x="298.0" y="378" text-anchor="middle">уверенность поля (корзины по 0,1); цифры под осью — число полей</text>
+<text class="s" x="298.0" y="394" text-anchor="middle">столбец — доля верных полей; пунктир — идеальная калибровка</text>
+</svg>

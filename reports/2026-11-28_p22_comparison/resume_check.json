@@ -1,0 +1,12 @@
+{
+  "request": "Пауза и продолжение P22 после выключения ноутбука",
+  "legacy_completed_blocks_preserved": 1829,
+  "paused_completed_blocks": 1853,
+  "live_pause_state": "paused",
+  "sample_block": 0,
+  "sample_sha256_before_resume": "511c2198845ce5f85b3aa95b124ca21c19e51be44271c9a7d1131dcd8b8d493f",
+  "native_training_tested": false,
+  "unit_resume_tests_passed": 18,
+  "full_pytest_passed": 1094,
+  "ruff_check": "passed"
+}

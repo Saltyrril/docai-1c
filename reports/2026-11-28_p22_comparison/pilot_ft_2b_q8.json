@@ -1,0 +1,18 @@
+{
+  "model": "docai-qwen35-2b-ft",
+  "documents": 2,
+  "full_documents": 154,
+  "wall_s": 56.687,
+  "predictions": [
+    {
+      "id": "00069_act_clean_200dpi",
+      "seconds": 27.108,
+      "exception": null
+    },
+    {
+      "id": "00088_act_clean_200dpi",
+      "seconds": 29.5,
+      "exception": null
+    }
+  ]
+}

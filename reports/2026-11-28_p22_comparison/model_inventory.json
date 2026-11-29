@@ -1,0 +1,74 @@
+{
+  "base_2b_q8": {
+    "name": "qwen3.5:2b-q8_0",
+    "digest": "0689d44085e06d165161a8a9a1731344278cfb5aade63a3c3dbdb48ab54b130a",
+    "size": 2683396812,
+    "details": {
+      "parent_model": "model.gguf",
+      "format": "gguf",
+      "family": "qwen35",
+      "families": [
+        "qwen35"
+      ],
+      "parameter_size": "1.9B",
+      "quantization_level": "Q8_0",
+      "context_length": 262144,
+      "embedding_length": 2048,
+      "runner": "llamacpp"
+    }
+  },
+  "ft_2b_q8": {
+    "name": "docai-qwen35-2b-ft:latest",
+    "digest": "c2540d7f0333d4741615d17d4c34aa7b7694fc202f350d4bb67aad23aefa7193",
+    "size": 2680239312,
+    "details": {
+      "parent_model": "docai-qwen35-2b-ft.Q8_0.gguf",
+      "format": "gguf",
+      "family": "qwen35",
+      "families": [
+        "qwen35"
+      ],
+      "parameter_size": "1.9B",
+      "quantization_level": "Q8_0",
+      "context_length": 262144,
+      "embedding_length": 2048,
+      "runner": "llamacpp"
+    }
+  },
+  "base_08b_q8": {
+    "name": "qwen3.5:0.8b",
+    "digest": "de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c",
+    "size": 1322069277,
+    "details": {
+      "parent_model": "qwen35-validation-20260930:0.8b-stock-q8_0-q8draft2",
+      "format": "gguf",
+      "family": "qwen35",
+      "families": [
+        "qwen35"
+      ],
+      "parameter_size": "752.39M",
+      "quantization_level": "Q8_0",
+      "context_length": 262144,
+      "embedding_length": 1024,
+      "runner": "llamacpp"
+    }
+  },
+  "ft_08b_q8": {
+    "name": "docai-qwen35-08b-ft:latest",
+    "digest": "0afedb701b0619defc0bdbbac0aedfcc31906697e7803253da34165ba34e2be9",
+    "size": 1019189977,
+    "details": {
+      "parent_model": "docai-qwen35-08b-ft.Q8_0.gguf",
+      "format": "gguf",
+      "family": "qwen35",
+      "families": [
+        "qwen35"
+      ],
+      "parameter_size": "752.39M",
+      "quantization_level": "Q8_0",
+      "context_length": 262144,
+      "embedding_length": 1024,
+      "runner": "llamacpp"
+    }
+  }
+}

@@ -675,7 +675,7 @@ def test_model_failure_is_cached(tmp_path):
     assert load_cached(path, fp) is None
 
 
-def test_eval_config_date_format_override():
+def test_eval_config_date_format_override(tmp_path):
     cfg = load_eval_config(ROOT / "configs/eval/p11_date_printed.yaml")
     built = cfg.extract.build()
     assert (built.date_format, built.text_prompt, built.vision_prompt) == (
@@ -685,6 +685,13 @@ def test_eval_config_date_format_override():
     )
     base = load_eval_config(ROOT / "configs/eval/p11_baseline.yaml")
     assert base.extract.build().date_format == "iso"
+    # Конфиги сравниваются как в репозитории, данные теста создаются отдельно:
+    # чистый клон не содержит локального экспериментального корпуса.
+    assert cfg.data == base.data
+    make_dataset(tmp_path / "ds")
+    for config in (cfg, base):
+        config.data.dataset = tmp_path / "ds"
+        config.data.n_docs = 6
     # Эксперимент сравнивается с базой на тех же документах.
     assert [i.item_id for i in select_dataset_items(cfg)] == [
         i.item_id for i in select_dataset_items(base)

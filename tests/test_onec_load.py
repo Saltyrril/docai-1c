@@ -19,7 +19,7 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
-from docai.schemas.documents import parse_document
+from docai.schemas.common import DocType
 from docai.service.models import (
     CorrectionView,
     FeedbackOut,
@@ -32,6 +32,7 @@ from docai.service.models import (
     OllamaHealth,
 )
 from docai.service.views import flat_values
+from docai.synth.generator import generate_documents
 from test_service import make_client, pdf_bytes, upload, wait_for  # noqa: F401
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -211,11 +212,10 @@ def test_line_columns_match_service_lines() -> None:
 def test_every_header_field_has_russian_name() -> None:
     text = code(OBJECT_MODULE)
     named = set(re.findall(r'Названия\.Вставить\("([a-z_]+)"', text))
-    sample = sorted((ROOT / "data" / "synth" / "json").glob("*.json"))[:200]
-    if not sample:
-        pytest.skip("нет синтетических документов data/synth/json")
-    for path in sample:
-        document = parse_document(json.loads(path.read_text(encoding="utf-8")))
+    sample = generate_documents(200, seed=42, error_rate=0)
+    assert {item.document.doc_type for item in sample} == set(DocType)
+    for item in sample:
+        document = item.document
         for name in flat_values(document):
             if name.startswith("lines["):
                 continue

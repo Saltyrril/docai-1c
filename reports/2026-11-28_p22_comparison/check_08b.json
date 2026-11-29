@@ -1,0 +1,61 @@
+{
+  "model": "docai-qwen35-08b-ft",
+  "capabilities": [
+    "completion",
+    "vision",
+    "tools",
+    "thinking"
+  ],
+  "rows": [
+    {
+      "file": "00041_act.pdf",
+      "route": "text (text)",
+      "valid_json": true,
+      "doc_type_ok": true,
+      "number_ok": true,
+      "date_ok": true,
+      "seconds": 10.802,
+      "errors": []
+    },
+    {
+      "file": "00003_bill.pdf",
+      "route": "text (text)",
+      "valid_json": true,
+      "doc_type_ok": true,
+      "number_ok": true,
+      "date_ok": true,
+      "seconds": 3.96,
+      "errors": []
+    },
+    {
+      "file": "00020_torg12_p1_clean_200dpi.png",
+      "route": "vision (clean)",
+      "valid_json": true,
+      "doc_type_ok": true,
+      "number_ok": true,
+      "date_ok": true,
+      "seconds": 4.118,
+      "errors": []
+    },
+    {
+      "file": "00031_upd_p1_scan_200dpi.jpg",
+      "route": "vision (scan)",
+      "valid_json": true,
+      "doc_type_ok": true,
+      "number_ok": true,
+      "date_ok": true,
+      "seconds": 6.836,
+      "errors": []
+    },
+    {
+      "file": "00033_vat_invoice_p1_photo_200dpi.jpg",
+      "route": "vision (photo)",
+      "valid_json": true,
+      "doc_type_ok": true,
+      "number_ok": true,
+      "date_ok": true,
+      "seconds": 4.353,
+      "errors": []
+    }
+  ]
+}

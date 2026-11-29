@@ -1,0 +1,35 @@
+{
+  "synthetic_upd.xml": {
+    "valid": true,
+    "route": "xml",
+    "seconds": 0.18,
+    "fields": 27,
+    "download_exists": true
+  },
+  "synthetic_upd.pdf": {
+    "valid": true,
+    "route": "text",
+    "seconds": 7.75,
+    "fields": 24,
+    "download_exists": true
+  },
+  "synthetic_scan.png": {
+    "valid": true,
+    "route": "vision",
+    "seconds": 11.88,
+    "fields": 25,
+    "download_exists": true
+  },
+  "rag": {
+    "question": "До какого числа вносится арендная плата по договору № Д-8637?",
+    "found": true,
+    "citation_count": 3,
+    "sources": [
+      "K-0001#2.2",
+      "K-0001#2.1",
+      "K-0001#6.1"
+    ],
+    "seconds_including_index": 47.24,
+    "corpus": "data\\demo\\rag"
+  }
+}

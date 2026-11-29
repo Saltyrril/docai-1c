@@ -1,0 +1,146 @@
+{
+  "old_cache_checked": 1350,
+  "old_cache_changed": [],
+  "progress": [
+    {
+      "cell": "q08__text",
+      "items": 300,
+      "done": 300,
+      "seconds_per_item": 13.6,
+      "measured": true,
+      "remaining_hours": 0.0
+    },
+    {
+      "cell": "q08__vision",
+      "items": 300,
+      "done": 300,
+      "seconds_per_item": 21.4,
+      "measured": true,
+      "remaining_hours": 0.0
+    },
+    {
+      "cell": "q08__ocr",
+      "items": 300,
+      "done": 300,
+      "seconds_per_item": 16.1,
+      "measured": true,
+      "remaining_hours": 0.0
+    },
+    {
+      "cell": "q2q4__text",
+      "items": 300,
+      "done": 300,
+      "seconds_per_item": 24.9,
+      "measured": true,
+      "remaining_hours": 0.0
+    },
+    {
+      "cell": "q2q4__vision",
+      "items": 300,
+      "done": 300,
+      "seconds_per_item": 32.4,
+      "measured": true,
+      "remaining_hours": 0.0
+    },
+    {
+      "cell": "q2q4__ocr",
+      "items": 300,
+      "done": 300,
+      "seconds_per_item": 20.8,
+      "measured": true,
+      "remaining_hours": 0.0
+    },
+    {
+      "cell": "q2q8__text",
+      "items": 300,
+      "done": 300,
+      "seconds_per_item": 48.5,
+      "measured": true,
+      "remaining_hours": 0.0
+    },
+    {
+      "cell": "q2q8__vision",
+      "items": 300,
+      "done": 300,
+      "seconds_per_item": 60.8,
+      "measured": true,
+      "remaining_hours": 0.0
+    },
+    {
+      "cell": "q2q8__ocr",
+      "items": 300,
+      "done": 300,
+      "seconds_per_item": 38.1,
+      "measured": true,
+      "remaining_hours": 0.0
+    },
+    {
+      "cell": "q4q4__text",
+      "skipped": "не помещается в VRAM: в памяти 3.62 ГиБ при контексте 8192, в VRAM 48% (нужно ≥ 98%), остальное ушло бы в CPU"
+    }
+  ],
+  "exceptions": [
+    {
+      "cell": "q08__vision",
+      "file": "00426_upd_photo_200dpi.json",
+      "new": true,
+      "exception": "OllamaError: Ollama вернула 500: {\"error\":\"prediction aborted, token repeat limit reached\"}"
+    },
+    {
+      "cell": "q08__vision",
+      "file": "00856_vat_invoice_photo_200dpi.json",
+      "new": false,
+      "exception": "OllamaError: Ollama вернула 500: {\"error\":\"prediction aborted, token repeat limit reached\"}"
+    },
+    {
+      "cell": "q08__vision",
+      "file": "01165_torg12_scan_200dpi.json",
+      "new": false,
+      "exception": "OllamaError: Ollama вернула 500: {\"error\":\"prediction aborted, token repeat limit reached\"}"
+    },
+    {
+      "cell": "q08__vision",
+      "file": "01516_upd_photo_200dpi.json",
+      "new": false,
+      "exception": "OllamaError: Ollama вернула 500: {\"error\":\"prediction aborted, token repeat limit reached\"}"
+    },
+    {
+      "cell": "q08__vision",
+      "file": "02160_upd_scan_200dpi.json",
+      "new": true,
+      "exception": "OllamaError: Ollama вернула 500: {\"error\":\"prediction aborted, token repeat limit reached\"}"
+    },
+    {
+      "cell": "q08__vision",
+      "file": "02301_vat_invoice_photo_200dpi.json",
+      "new": false,
+      "exception": "OllamaError: Ollama вернула 500: {\"error\":\"prediction aborted, token repeat limit reached\"}"
+    },
+    {
+      "cell": "q08__ocr",
+      "file": "01613_vat_invoice_photo_200dpi.json",
+      "new": false,
+      "exception": "OllamaError: Ollama вернула 500: {\"error\":\"prediction aborted, token repeat limit reached\"}"
+    },
+    {
+      "cell": "q2q4__ocr",
+      "file": "02999_torg12_clean_200dpi.json",
+      "new": false,
+      "exception": "OllamaError: Ollama вернула 500: {\"error\":\"prediction aborted, token repeat limit reached\"}"
+    },
+    {
+      "cell": "q2q8__vision",
+      "file": "00051_vat_invoice_photo_200dpi.json",
+      "new": true,
+      "exception": "OllamaError: Ollama вернула 500: {\"error\":\"prediction aborted, token repeat limit reached\"}"
+    },
+    {
+      "cell": "q2q8__vision",
+      "file": "00856_vat_invoice_photo_200dpi.json",
+      "new": false,
+      "exception": "OllamaError: Ollama вернула 500: {\"error\":\"prediction aborted, token repeat limit reached\"}"
+    }
+  ],
+  "new_answers": 1350,
+  "total_answers": 2700
+}

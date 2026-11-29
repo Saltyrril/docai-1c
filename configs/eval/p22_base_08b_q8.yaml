@@ -1,0 +1,56 @@
+# P22: auto как в P11, лучшие промпты P13; подбор по test запрещён.
+bootstrap:
+  ci: 0.95
+  n_resamples: 2000
+compare_with: null
+data:
+  dataset: data/datasets/v1
+  doc_types: null
+  dpi: 200
+  exclude_doc_ids:
+  - 00016_upd
+  - 00024_vat_invoice
+  - 00043_bill
+  - 00051_vat_invoice
+  - 00069_act
+  - 00088_act
+  - 00144_bill
+  - 00158_torg12
+  - 00224_upd
+  - 00449_torg12
+  exclude_ids_file: configs/eval/p13_test_seen_ids.txt
+  level_assignment: rotate
+  levels:
+  - clean
+  - scan
+  - photo
+  n_docs: null
+  source: dataset
+  split: test
+description: 'P22: qwen3.5:0.8b, общая отложенная выборка P13 с исключением P9; auto
+  clean/scan/photo, text_v3; без подбора по test.'
+extract:
+  clean_input: pdf
+  config: configs/extract_d48.yaml
+  cross_check: null
+  date_format: printed
+  mode: auto
+  model: qwen3.5:0.8b
+  postprocess:
+    doc_type_by_title: true
+  text_prompt: text_v3
+  text_tables: grid
+  vision_prompt: vision_v2
+metrics:
+  anls_threshold: 0.5
+  calibration_bins: 10
+  row_match_threshold: 0.5
+name: p22_base_08b_q8
+power_guard: true
+predictions_dir: data/experiments/eval
+report:
+  date: '2026-11-28'
+  image_side: 1000
+  out_dir: reports
+  worst: 0
+seed: 2026

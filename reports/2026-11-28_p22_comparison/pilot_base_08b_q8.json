@@ -1,0 +1,18 @@
+{
+  "model": "qwen3.5:0.8b",
+  "documents": 2,
+  "full_documents": 154,
+  "wall_s": 28.484,
+  "predictions": [
+    {
+      "id": "00069_act_clean_200dpi",
+      "seconds": 13.499,
+      "exception": null
+    },
+    {
+      "id": "00088_act_clean_200dpi",
+      "seconds": 14.914,
+      "exception": null
+    }
+  ]
+}

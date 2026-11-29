@@ -241,7 +241,7 @@ def test_charts_are_valid_xml():
     ElementTree.fromstring(level_bars_svg(rows, metrics, "уровни"))
 
 
-def test_repo_matrix_config_and_cli_plan():
+def test_repo_matrix_config_and_cli_plan(tmp_path):
     path = ROOT / "configs/eval/p12_matrix.yaml"
     cfg = load_matrix_config(path)
     assert [m.tag for m in cfg.models] == [
@@ -253,5 +253,12 @@ def test_repo_matrix_config_and_cli_plan():
     four = cfg.models[3]
     assert four.paths == ["text"] and four.require_full_vram
     assert cfg.data.n_docs == 300 and cfg.extract_config == Path("configs/extract_d48.yaml")
+    # План CLI проверяем на временной синтетике, не на отсутствующем в клоне data/.
+    make_dataset(tmp_path / "ds", per_type=7)
+    cfg.data.dataset = tmp_path / "ds"
+    cfg.data.n_docs = 18
+    cfg.data.include_real = False
+    path = tmp_path / "matrix.yaml"
+    path.write_text(yaml.safe_dump(json.loads(cfg.model_dump_json())), encoding="utf-8")
     res = CliRunner().invoke(app, ["eval-matrix", "plan", "-c", str(path)])
     assert res.exit_code == 0, res.output

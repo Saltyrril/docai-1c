@@ -111,7 +111,7 @@ def check_manual(path: Path, corpus: Corpus) -> ManualResult:
                 "sql": item.get("sql"),
                 "expected_value": item.get("expected_value"),
                 "template": "manual",
-                "author": "owner",
+                "author": item.get("author") or data.get("author") or "owner",
                 "note": item.get("note") or "",
             }
         )

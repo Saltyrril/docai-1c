@@ -1,0 +1,22 @@
+# P22: фиксируется до чтения результатов test; отбор только из train SFT P21.
+seed: 42
+base: unsloth/Qwen3.5-0.8B
+revision: 23c69c53358a07516b5827588b3fdb12ae78fd65
+dataset: data/finetune/sft_v1
+out: data/finetune/p22_08b
+max_seq_length: 3072
+train_examples: 400
+eval_examples: 16
+image_side: 1280
+lora:
+  r: 16
+  alpha: 16
+  dropout: 0.0
+  finetune_vision_layers: false
+train:
+  max_steps: 100
+  grad_accum: 4
+  learning_rate: 0.0001
+  warmup_steps: 5
+  save_steps: 1  # Полное состояние после каждого шага: при выключении повторится не более одного шага.
+  time_budget_min: 480

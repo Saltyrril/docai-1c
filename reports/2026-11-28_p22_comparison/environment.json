@@ -1,0 +1,85 @@
+{
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.16",
+  "on_ac": true,
+  "disk_free_gib": 24.37,
+  "nvidia_smi": "NVIDIA GeForce RTX 3050 Laptop GPU, 566.36, 4096 MiB",
+  "native_unsloth_documented": true,
+  "native_training_verified": true,
+  "training_environment": "build/p22-train",
+  "training_dependencies_license_exception": "D80, решение поручено владельцем",
+  "evaluation_models": [
+    "qwen3.5:2b-q8_0",
+    "docai-qwen35-2b-ft",
+    "qwen3.5:0.8b"
+  ],
+  "notes": [
+    "Оценка и обучение не запускаются одновременно на GPU.",
+    "Измерения CUDA обучения будут добавлены после реального пробного запуска.",
+    "Первые ответы получены при параллельных проверках окружения: не используются в итоговых замерах, будут пересчитаны."
+  ],
+  "evaluation_paused_for_setup": false,
+  "discarded_timing_cache": "data/experiments/eval/p22_infra_overlap_*",
+  "training_pilot": {
+    "pilot": true,
+    "steps": 4,
+    "target_steps": 4,
+    "recovered_completed_checkpoint": false,
+    "seconds": 242.65599999998813,
+    "peak_allocated_mib": 2343.29443359375,
+    "peak_reserved_mib": 2468.0,
+    "step_seconds": [
+      202.5470000000205,
+      19.35899999999674,
+      13.75,
+      3.875
+    ],
+    "versions": {
+      "torch": "2.8.0+cu126",
+      "unsloth": "2026.11.7",
+      "unsloth_zoo": "2026.11.7",
+      "transformers": "5.2.0",
+      "trl": "0.22.2",
+      "peft": "0.21.2"
+    },
+    "log_history": [
+      {
+        "loss": 0.1969653069972992,
+        "grad_norm": 0.7549813985824585,
+        "learning_rate": 0.0001,
+        "epoch": 0.25,
+        "step": 1
+      },
+      {
+        "loss": 0.5424531102180481,
+        "grad_norm": 3.225443124771118,
+        "learning_rate": 8.535533905932738e-05,
+        "epoch": 0.5,
+        "step": 2
+      },
+      {
+        "loss": 0.16599926352500916,
+        "grad_norm": 0.9100052714347839,
+        "learning_rate": 5e-05,
+        "epoch": 0.75,
+        "step": 3
+      },
+      {
+        "loss": 0.1848476678133011,
+        "grad_norm": 0.8287855982780457,
+        "learning_rate": 1.4644660940672627e-05,
+        "epoch": 1.0,
+        "step": 4
+      },
+      {
+        "train_runtime": 241.311,
+        "train_samples_per_second": 0.017,
+        "train_steps_per_second": 0.017,
+        "total_flos": 30941032275840.0,
+        "train_loss": 0.2725663371384144,
+        "epoch": 1.0,
+        "step": 4
+      }
+    ]
+  }
+}
