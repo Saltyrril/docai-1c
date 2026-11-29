@@ -14,7 +14,7 @@ Install Git, [uv](https://docs.astral.sh/uv/getting-started/installation/) and
 Python 3.12 is managed by uv. Run these five PowerShell commands:
 
 ```powershell
-git clone https://github.com/Saltyrril/docai-1c.git
+git clone --branch portfolio-p23 https://github.com/Saltyrril/docai-1c.git
 cd docai-1c
 uv sync --locked
 .\scripts\setup_demo.ps1

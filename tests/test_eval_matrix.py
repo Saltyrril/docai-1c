@@ -2,7 +2,9 @@
 
 import json
 from collections import Counter
+from itertools import count
 from pathlib import Path
+from types import SimpleNamespace
 from xml.etree import ElementTree
 
 import pytest
@@ -154,7 +156,14 @@ def test_static_skip_reason(tmp_path):
     assert rows[0]["skipped"] == "нет модели"
 
 
-def test_run_in_batches_and_resume(tmp_path):
+@pytest.mark.parametrize(("seconds", "measured"), [(0.0, False), (0.0001, False), (0.01, True)])
+def test_run_in_batches_and_resume(tmp_path, monkeypatch, seconds, measured):
+    from docai.eval import predict
+
+    # Быстрая заглушка в CI может округлиться до нуля миллисекунд.
+    # Часы подменены только в predict; длительность не зависит от машины.
+    clock = count(step=seconds)
+    monkeypatch.setattr(predict, "time", SimpleNamespace(perf_counter=lambda: next(clock)))
     cfg = matrix_config(tmp_path)
     fake = Fake(cfg)
     kw = {"extract_fn": fake, "models_fn": lambda url: set()}
@@ -176,7 +185,7 @@ def test_run_in_batches_and_resume(tmp_path):
 
     table = [r for r in progress_table(cfg) if "skipped" not in r]
     assert {r["cell"]: r["done"] for r in table} == {"a__text": 18, "a__vision": 18}
-    assert all(r["measured"] for r in table)
+    assert all(r["measured"] is measured for r in table)
 
 
 def test_run_reports_missing_models(tmp_path):
