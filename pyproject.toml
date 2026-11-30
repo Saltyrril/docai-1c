@@ -3,6 +3,7 @@ name = "docai-1c"
 version = "0.1.0"
 description = "Локальный ИИ-сервис: извлечение реквизитов из первичных документов, проверка и создание документов в 1С:Бухгалтерии; RAG-поиск по договорам с цитатами."
 readme = "README.md"
+license = "MIT"
 authors = [
     { name = "Saltyrril", email = "78341238+Saltyrril@users.noreply.github.com" }
 ]
@@ -57,7 +58,7 @@ addopts = ["-ra", "--strict-markers"]
 target-version = "py312"
 line-length = 100
 src = ["src", "tests"]
-extend-exclude = ["notebooks", "onec", "data"]
+extend-exclude = ["notebooks", "onec", "data", "unsloth_compiled_cache"]
 
 [tool.ruff.lint]
 select = [

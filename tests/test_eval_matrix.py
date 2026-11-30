@@ -2,7 +2,9 @@
 
 import json
 from collections import Counter
+from itertools import count
 from pathlib import Path
+from types import SimpleNamespace
 from xml.etree import ElementTree
 
 import pytest
@@ -154,7 +156,14 @@ def test_static_skip_reason(tmp_path):
     assert rows[0]["skipped"] == "нет модели"
 
 
-def test_run_in_batches_and_resume(tmp_path):
+@pytest.mark.parametrize(("seconds", "measured"), [(0.0, False), (0.0001, False), (0.01, True)])
+def test_run_in_batches_and_resume(tmp_path, monkeypatch, seconds, measured):
+    from docai.eval import predict
+
+    # Быстрая заглушка в CI может округлиться до нуля миллисекунд.
+    # Часы подменены только в predict; длительность не зависит от машины.
+    clock = count(step=seconds)
+    monkeypatch.setattr(predict, "time", SimpleNamespace(perf_counter=lambda: next(clock)))
     cfg = matrix_config(tmp_path)
     fake = Fake(cfg)
     kw = {"extract_fn": fake, "models_fn": lambda url: set()}
@@ -176,7 +185,7 @@ def test_run_in_batches_and_resume(tmp_path):
 
     table = [r for r in progress_table(cfg) if "skipped" not in r]
     assert {r["cell"]: r["done"] for r in table} == {"a__text": 18, "a__vision": 18}
-    assert all(r["measured"] for r in table)
+    assert all(r["measured"] is measured for r in table)
 
 
 def test_run_reports_missing_models(tmp_path):
@@ -241,7 +250,7 @@ def test_charts_are_valid_xml():
     ElementTree.fromstring(level_bars_svg(rows, metrics, "уровни"))
 
 
-def test_repo_matrix_config_and_cli_plan():
+def test_repo_matrix_config_and_cli_plan(tmp_path):
     path = ROOT / "configs/eval/p12_matrix.yaml"
     cfg = load_matrix_config(path)
     assert [m.tag for m in cfg.models] == [
@@ -253,5 +262,12 @@ def test_repo_matrix_config_and_cli_plan():
     four = cfg.models[3]
     assert four.paths == ["text"] and four.require_full_vram
     assert cfg.data.n_docs == 300 and cfg.extract_config == Path("configs/extract_d48.yaml")
+    # План CLI проверяем на временной синтетике, не на отсутствующем в клоне data/.
+    make_dataset(tmp_path / "ds", per_type=7)
+    cfg.data.dataset = tmp_path / "ds"
+    cfg.data.n_docs = 18
+    cfg.data.include_real = False
+    path = tmp_path / "matrix.yaml"
+    path.write_text(yaml.safe_dump(json.loads(cfg.model_dump_json())), encoding="utf-8")
     res = CliRunner().invoke(app, ["eval-matrix", "plan", "-c", str(path)])
     assert res.exit_code == 0, res.output

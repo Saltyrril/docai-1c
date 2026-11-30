@@ -1,0 +1,45 @@
+{
+  "date": "2026-11-28",
+  "scope": "P0-P21",
+  "all_previous_prompts_complete": false,
+  "p22_started": false,
+  "checks": {
+    "pytest": {
+      "passed": 1076,
+      "failed": 0,
+      "seconds": 126.59
+    },
+    "ruff_check": "passed",
+    "validation_coverage": {
+      "percent": 100,
+      "tests_passed": 281,
+      "includes_branches": true
+    },
+    "manual_questions": {
+      "filled": 0,
+      "required": 30,
+      "validation_errors": 0
+    },
+    "real_labels_count": 0,
+    "p21_saved_check": {
+      "model": "docai-qwen35-2b-ft",
+      "valid_json": 5,
+      "identity_matches": 5,
+      "total": 5
+    }
+  },
+  "incomplete_steps": {
+    "P8": "Нет реальных разметок; ручной критерий 3–5 минут не измерен.",
+    "P12": "В опубликованной матрице 150 из 300 запланированных синтетических документов.",
+    "P17": "Нет подтверждения самостоятельного демо; время человека оценено, не измерено.",
+    "P20": "Нет отдельной оценки 30 вопросов владельца: заполнено 0."
+  },
+  "manual_acceptance_not_recorded": [
+    "P14: загрузка через Swagger",
+    "P16: итоговая проверка созданных документов владельцем"
+  ],
+  "limitations": [
+    "Исторические эксперименты GPU и Colab не повторялись.",
+    "Действия пользователя не заменялись автоматическими проверками."
+  ]
+}

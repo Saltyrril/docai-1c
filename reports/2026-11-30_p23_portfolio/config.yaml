@@ -1,0 +1,8 @@
+seed: 42
+rag_seed: 2026
+rag_contracts: 10
+rag_registry_rows: 30
+extract_config: configs/extract.yaml
+rag_config: configs/rag/pipeline.yaml
+model: qwen3.5:2b-q4_K_M
+samples: [synthetic_upd.xml, synthetic_upd.pdf, synthetic_scan.png]

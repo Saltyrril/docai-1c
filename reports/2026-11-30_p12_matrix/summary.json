@@ -1,0 +1,1959 @@
+{
+  "name": "p12_matrix",
+  "documents": 300,
+  "documents_planned": 300,
+  "ready_in_all_cells": 300,
+  "cells": [
+    {
+      "cell": "q08__text",
+      "model": "q08",
+      "tag": "qwen3.5:0.8b",
+      "path": "text",
+      "items": 300,
+      "overall": {
+        "doc_ok": {
+          "value": 0.153333,
+          "low": 0.113333,
+          "high": 0.196667
+        },
+        "cells_f1": {
+          "value": 0.887955,
+          "low": 0.870282,
+          "high": 0.904095
+        },
+        "header_accuracy": {
+          "value": 0.713177,
+          "low": 0.694433,
+          "high": 0.732874
+        },
+        "rows_f1": {
+          "value": 0.975429,
+          "low": 0.964341,
+          "high": 0.984757
+        },
+        "text_anls": {
+          "value": 0.86465,
+          "low": 0.846669,
+          "high": 0.880867
+        },
+        "doc_type_accuracy": {
+          "value": 0.493333,
+          "low": 0.436667,
+          "high": 0.55
+        },
+        "extracted": {
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "silent_error": {
+          "value": 0.153333,
+          "low": 0.11,
+          "high": 0.193333
+        },
+        "ece": {
+          "value": 0.096517,
+          "low": 0.085053,
+          "high": 0.108859
+        },
+        "sec_per_page": {
+          "value": 11.76651,
+          "low": 11.194036,
+          "high": 12.348426
+        }
+      },
+      "levels": {
+        "clean": {
+          "documents": 300,
+          "doc_ok": {
+            "value": 0.153333,
+            "low": 0.113333,
+            "high": 0.196667
+          },
+          "cells_f1": {
+            "value": 0.887955,
+            "low": 0.870282,
+            "high": 0.904095
+          },
+          "header_accuracy": {
+            "value": 0.713177,
+            "low": 0.694433,
+            "high": 0.732874
+          },
+          "rows_f1": {
+            "value": 0.975429,
+            "low": 0.964341,
+            "high": 0.984757
+          },
+          "text_anls": {
+            "value": 0.86465,
+            "low": 0.846669,
+            "high": 0.880867
+          },
+          "doc_type_accuracy": {
+            "value": 0.493333,
+            "low": 0.436667,
+            "high": 0.55
+          },
+          "silent_error": {
+            "value": 0.153333,
+            "low": 0.11,
+            "high": 0.193333
+          },
+          "ece": {
+            "value": 0.096517,
+            "low": 0.085053,
+            "high": 0.108859
+          },
+          "sec_per_page": {
+            "value": 11.76651,
+            "low": 11.194036,
+            "high": 12.348426
+          }
+        }
+      },
+      "performance": {
+        "documents_timed": 300,
+        "pages": 343,
+        "seconds_total": 4035.9,
+        "seconds_per_doc_mean": 13.45,
+        "seconds_per_doc_median": 11.12,
+        "seconds_per_page_median": 10.05,
+        "seconds_per_page_p90": 18.03,
+        "seconds_per_page_max": 34.87,
+        "peak_vram_mib_max": 2615,
+        "peak_vram_mib_median": 1811,
+        "prompt_tokens": 493160,
+        "completion_tokens": 353105
+      },
+      "placement": {
+        "vram_share_median": 1.0,
+        "vram_share_min": 1.0,
+        "size_gib": 0.58
+      },
+      "vs_best": {
+        "common_documents": 300,
+        "doc_ok": {
+          "a": 0.416667,
+          "b": 0.153333,
+          "diff": -0.263333,
+          "low": -0.333333,
+          "high": -0.19,
+          "p_value": 0.0
+        },
+        "cells_f1": {
+          "a": 0.93289,
+          "b": 0.887955,
+          "diff": -0.044935,
+          "low": -0.065701,
+          "high": -0.026348,
+          "p_value": 0.0
+        },
+        "mcnemar_doc_ok": {
+          "a_only": 110,
+          "b_only": 31,
+          "statistic": 43.1489,
+          "p_value": 0.0,
+          "method": "χ² с поправкой Йейтса"
+        }
+      }
+    },
+    {
+      "cell": "q08__vision",
+      "model": "q08",
+      "tag": "qwen3.5:0.8b",
+      "path": "vision",
+      "items": 300,
+      "overall": {
+        "doc_ok": {
+          "value": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "cells_f1": {
+          "value": 0.265269,
+          "low": 0.226916,
+          "high": 0.30438
+        },
+        "header_accuracy": {
+          "value": 0.399659,
+          "low": 0.374662,
+          "high": 0.425394
+        },
+        "rows_f1": {
+          "value": 0.376739,
+          "low": 0.323929,
+          "high": 0.429436
+        },
+        "text_anls": {
+          "value": 0.363144,
+          "low": 0.328822,
+          "high": 0.400675
+        },
+        "doc_type_accuracy": {
+          "value": 0.656667,
+          "low": 0.6,
+          "high": 0.71
+        },
+        "extracted": {
+          "value": 0.873333,
+          "low": 0.833333,
+          "high": 0.91
+        },
+        "silent_error": {
+          "value": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "ece": {
+          "value": 0.245085,
+          "low": 0.230073,
+          "high": 0.260119
+        },
+        "sec_per_page": {
+          "value": 18.730072,
+          "low": 17.67218,
+          "high": 19.874939
+        }
+      },
+      "levels": {
+        "clean": {
+          "documents": 100,
+          "doc_ok": {
+            "value": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "cells_f1": {
+            "value": 0.321563,
+            "low": 0.259093,
+            "high": 0.384029
+          },
+          "header_accuracy": {
+            "value": 0.465274,
+            "low": 0.426634,
+            "high": 0.505525
+          },
+          "rows_f1": {
+            "value": 0.460102,
+            "low": 0.376423,
+            "high": 0.542383
+          },
+          "text_anls": {
+            "value": 0.445501,
+            "low": 0.386245,
+            "high": 0.507514
+          },
+          "doc_type_accuracy": {
+            "value": 0.68,
+            "low": 0.59,
+            "high": 0.77
+          },
+          "silent_error": {
+            "value": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "ece": {
+            "value": 0.218036,
+            "low": 0.195719,
+            "high": 0.240955
+          },
+          "sec_per_page": {
+            "value": 17.300703,
+            "low": 15.616533,
+            "high": 19.011288
+          }
+        },
+        "photo": {
+          "documents": 100,
+          "doc_ok": {
+            "value": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "cells_f1": {
+            "value": 0.188382,
+            "low": 0.139001,
+            "high": 0.24253
+          },
+          "header_accuracy": {
+            "value": 0.32646,
+            "low": 0.287174,
+            "high": 0.364567
+          },
+          "rows_f1": {
+            "value": 0.270042,
+            "low": 0.204705,
+            "high": 0.339566
+          },
+          "text_anls": {
+            "value": 0.268548,
+            "low": 0.221283,
+            "high": 0.321173
+          },
+          "doc_type_accuracy": {
+            "value": 0.62,
+            "low": 0.53,
+            "high": 0.72
+          },
+          "silent_error": {
+            "value": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "ece": {
+            "value": 0.28817,
+            "low": 0.255042,
+            "high": 0.327186
+          },
+          "sec_per_page": {
+            "value": 20.318818,
+            "low": 18.2253,
+            "high": 22.500486
+          }
+        },
+        "scan": {
+          "documents": 100,
+          "doc_ok": {
+            "value": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "cells_f1": {
+            "value": 0.28529,
+            "low": 0.207076,
+            "high": 0.356664
+          },
+          "header_accuracy": {
+            "value": 0.406232,
+            "low": 0.3587,
+            "high": 0.453667
+          },
+          "rows_f1": {
+            "value": 0.399675,
+            "low": 0.29495,
+            "high": 0.498795
+          },
+          "text_anls": {
+            "value": 0.373979,
+            "low": 0.302179,
+            "high": 0.444568
+          },
+          "doc_type_accuracy": {
+            "value": 0.67,
+            "low": 0.57,
+            "high": 0.76
+          },
+          "silent_error": {
+            "value": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "ece": {
+            "value": 0.240133,
+            "low": 0.216262,
+            "high": 0.269727
+          },
+          "sec_per_page": {
+            "value": 18.585009,
+            "low": 16.817221,
+            "high": 20.395549
+          }
+        }
+      },
+      "performance": {
+        "documents_timed": 294,
+        "pages": 332,
+        "seconds_total": 6218.4,
+        "seconds_per_doc_mean": 21.15,
+        "seconds_per_doc_median": 16.02,
+        "seconds_per_page_median": 15.75,
+        "seconds_per_page_p90": 35.11,
+        "seconds_per_page_max": 50.83,
+        "peak_vram_mib_max": 1863,
+        "peak_vram_mib_median": 1863,
+        "prompt_tokens": 546368,
+        "completion_tokens": 514913
+      },
+      "placement": {
+        "vram_share_median": 1.0,
+        "vram_share_min": 1.0,
+        "size_gib": 0.58
+      },
+      "vs_best": {
+        "common_documents": 100,
+        "doc_ok": {
+          "a": 0.38,
+          "b": 0.0,
+          "diff": -0.38,
+          "low": -0.48,
+          "high": -0.29,
+          "p_value": 0.0
+        },
+        "cells_f1": {
+          "a": 0.926507,
+          "b": 0.321563,
+          "diff": -0.604944,
+          "low": -0.668878,
+          "high": -0.543409,
+          "p_value": 0.0
+        },
+        "mcnemar_doc_ok": {
+          "a_only": 38,
+          "b_only": 0,
+          "statistic": 36.0263,
+          "p_value": 0.0,
+          "method": "χ² с поправкой Йейтса"
+        }
+      }
+    },
+    {
+      "cell": "q08__ocr",
+      "model": "q08",
+      "tag": "qwen3.5:0.8b",
+      "path": "ocr",
+      "items": 300,
+      "overall": {
+        "doc_ok": {
+          "value": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "cells_f1": {
+          "value": 0.009896,
+          "low": 0.00379,
+          "high": 0.017934
+        },
+        "header_accuracy": {
+          "value": 0.369178,
+          "low": 0.341915,
+          "high": 0.394958
+        },
+        "rows_f1": {
+          "value": 0.017335,
+          "low": 0.006768,
+          "high": 0.03141
+        },
+        "text_anls": {
+          "value": 0.180008,
+          "low": 0.163199,
+          "high": 0.197686
+        },
+        "doc_type_accuracy": {
+          "value": 0.396667,
+          "low": 0.34,
+          "high": 0.453333
+        },
+        "extracted": {
+          "value": 0.91,
+          "low": 0.876667,
+          "high": 0.94
+        },
+        "silent_error": {
+          "value": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "ece": {
+          "value": 0.289279,
+          "low": 0.271692,
+          "high": 0.307951
+        },
+        "sec_per_page": {
+          "value": 14.006459,
+          "low": 12.590529,
+          "high": 15.4993
+        }
+      },
+      "levels": {
+        "clean": {
+          "documents": 100,
+          "doc_ok": {
+            "value": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "cells_f1": {
+            "value": 0.017841,
+            "low": 0.006733,
+            "high": 0.032626
+          },
+          "header_accuracy": {
+            "value": 0.475438,
+            "low": 0.430449,
+            "high": 0.521414
+          },
+          "rows_f1": {
+            "value": 0.030978,
+            "low": 0.011916,
+            "high": 0.05693
+          },
+          "text_anls": {
+            "value": 0.233631,
+            "low": 0.203095,
+            "high": 0.267962
+          },
+          "doc_type_accuracy": {
+            "value": 0.45,
+            "low": 0.35,
+            "high": 0.55
+          },
+          "silent_error": {
+            "value": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "ece": {
+            "value": 0.27021,
+            "low": 0.242215,
+            "high": 0.301939
+          },
+          "sec_per_page": {
+            "value": 17.555207,
+            "low": 15.132097,
+            "high": 20.197815
+          }
+        },
+        "photo": {
+          "documents": 100,
+          "doc_ok": {
+            "value": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "cells_f1": {
+            "value": 0.002816,
+            "low": 0.0,
+            "high": 0.009123
+          },
+          "header_accuracy": {
+            "value": 0.195304,
+            "low": 0.159861,
+            "high": 0.232373
+          },
+          "rows_f1": {
+            "value": 0.004981,
+            "low": 0.0,
+            "high": 0.016109
+          },
+          "text_anls": {
+            "value": 0.098752,
+            "low": 0.077672,
+            "high": 0.121712
+          },
+          "doc_type_accuracy": {
+            "value": 0.37,
+            "low": 0.28,
+            "high": 0.47
+          },
+          "silent_error": {
+            "value": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "ece": {
+            "value": 0.31338,
+            "low": 0.286984,
+            "high": 0.339388
+          },
+          "sec_per_page": {
+            "value": 11.762388,
+            "low": 9.926953,
+            "high": 13.782059
+          }
+        },
+        "scan": {
+          "documents": 100,
+          "doc_ok": {
+            "value": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "cells_f1": {
+            "value": 0.007333,
+            "low": 0.0,
+            "high": 0.023572
+          },
+          "header_accuracy": {
+            "value": 0.434561,
+            "low": 0.397859,
+            "high": 0.469673
+          },
+          "rows_f1": {
+            "value": 0.012862,
+            "low": 0.0,
+            "high": 0.041293
+          },
+          "text_anls": {
+            "value": 0.205789,
+            "low": 0.175539,
+            "high": 0.239455
+          },
+          "doc_type_accuracy": {
+            "value": 0.37,
+            "low": 0.28,
+            "high": 0.46
+          },
+          "silent_error": {
+            "value": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "ece": {
+            "value": 0.297607,
+            "low": 0.272316,
+            "high": 0.328477
+          },
+          "sec_per_page": {
+            "value": 12.84473,
+            "low": 10.519021,
+            "high": 15.530731
+          }
+        }
+      },
+      "performance": {
+        "documents_timed": 299,
+        "pages": 342,
+        "seconds_total": 4790.2,
+        "seconds_per_doc_mean": 16.02,
+        "seconds_per_doc_median": 10.94,
+        "seconds_per_page_median": 10.49,
+        "seconds_per_page_p90": 28.35,
+        "seconds_per_page_max": 54.88,
+        "peak_vram_mib_max": 1863,
+        "peak_vram_mib_median": 1863,
+        "prompt_tokens": 337510,
+        "completion_tokens": 382217
+      },
+      "placement": {
+        "vram_share_median": 1.0,
+        "vram_share_min": 1.0,
+        "size_gib": 0.58
+      },
+      "vs_best": {
+        "common_documents": 100,
+        "doc_ok": {
+          "a": 0.38,
+          "b": 0.0,
+          "diff": -0.38,
+          "low": -0.48,
+          "high": -0.29,
+          "p_value": 0.0
+        },
+        "cells_f1": {
+          "a": 0.926507,
+          "b": 0.017841,
+          "diff": -0.908666,
+          "low": -0.930744,
+          "high": -0.884253,
+          "p_value": 0.0
+        },
+        "mcnemar_doc_ok": {
+          "a_only": 38,
+          "b_only": 0,
+          "statistic": 36.0263,
+          "p_value": 0.0,
+          "method": "χ² с поправкой Йейтса"
+        }
+      }
+    },
+    {
+      "cell": "q2q4__text",
+      "model": "q2q4",
+      "tag": "qwen3.5:2b-q4_K_M",
+      "path": "text",
+      "items": 300,
+      "overall": {
+        "doc_ok": {
+          "value": 0.386667,
+          "low": 0.33325,
+          "high": 0.443333
+        },
+        "cells_f1": {
+          "value": 0.933011,
+          "low": 0.920673,
+          "high": 0.944951
+        },
+        "header_accuracy": {
+          "value": 0.822226,
+          "low": 0.806948,
+          "high": 0.836293
+        },
+        "rows_f1": {
+          "value": 0.988873,
+          "low": 0.982274,
+          "high": 0.99436
+        },
+        "text_anls": {
+          "value": 0.938345,
+          "low": 0.92614,
+          "high": 0.94902
+        },
+        "doc_type_accuracy": {
+          "value": 0.756667,
+          "low": 0.706667,
+          "high": 0.803333
+        },
+        "extracted": {
+          "value": 0.996667,
+          "low": 0.99,
+          "high": 1.0
+        },
+        "silent_error": {
+          "value": 0.163333,
+          "low": 0.12325,
+          "high": 0.206667
+        },
+        "ece": {
+          "value": 0.040299,
+          "low": 0.031991,
+          "high": 0.049072
+        },
+        "sec_per_page": {
+          "value": 21.626423,
+          "low": 20.531725,
+          "high": 22.758247
+        }
+      },
+      "levels": {
+        "clean": {
+          "documents": 300,
+          "doc_ok": {
+            "value": 0.386667,
+            "low": 0.33325,
+            "high": 0.443333
+          },
+          "cells_f1": {
+            "value": 0.933011,
+            "low": 0.920673,
+            "high": 0.944951
+          },
+          "header_accuracy": {
+            "value": 0.822226,
+            "low": 0.806948,
+            "high": 0.836293
+          },
+          "rows_f1": {
+            "value": 0.988873,
+            "low": 0.982274,
+            "high": 0.99436
+          },
+          "text_anls": {
+            "value": 0.938345,
+            "low": 0.92614,
+            "high": 0.94902
+          },
+          "doc_type_accuracy": {
+            "value": 0.756667,
+            "low": 0.706667,
+            "high": 0.803333
+          },
+          "silent_error": {
+            "value": 0.163333,
+            "low": 0.12325,
+            "high": 0.206667
+          },
+          "ece": {
+            "value": 0.040299,
+            "low": 0.031991,
+            "high": 0.049072
+          },
+          "sec_per_page": {
+            "value": 21.626423,
+            "low": 20.531725,
+            "high": 22.758247
+          }
+        }
+      },
+      "performance": {
+        "documents_timed": 300,
+        "pages": 343,
+        "seconds_total": 7417.9,
+        "seconds_per_doc_mean": 24.73,
+        "seconds_per_doc_median": 20.06,
+        "seconds_per_page_median": 18.45,
+        "seconds_per_page_p90": 34.09,
+        "seconds_per_page_max": 81.11,
+        "peak_vram_mib_max": 2403,
+        "peak_vram_mib_median": 2403,
+        "prompt_tokens": 490609,
+        "completion_tokens": 338122
+      },
+      "placement": {
+        "vram_share_median": 1.0,
+        "vram_share_min": 1.0,
+        "size_gib": 1.62
+      },
+      "vs_best": {
+        "common_documents": 300,
+        "doc_ok": {
+          "a": 0.416667,
+          "b": 0.386667,
+          "diff": -0.03,
+          "low": -0.083333,
+          "high": 0.023333,
+          "p_value": 0.266
+        },
+        "cells_f1": {
+          "a": 0.93289,
+          "b": 0.933011,
+          "diff": 0.000121,
+          "low": -0.013071,
+          "high": 0.012357,
+          "p_value": 0.958
+        },
+        "mcnemar_doc_ok": {
+          "a_only": 36,
+          "b_only": 27,
+          "statistic": 1.0159,
+          "p_value": 0.3135,
+          "method": "χ² с поправкой Йейтса"
+        }
+      }
+    },
+    {
+      "cell": "q2q4__vision",
+      "model": "q2q4",
+      "tag": "qwen3.5:2b-q4_K_M",
+      "path": "vision",
+      "items": 300,
+      "overall": {
+        "doc_ok": {
+          "value": 0.113333,
+          "low": 0.076667,
+          "high": 0.15
+        },
+        "cells_f1": {
+          "value": 0.668556,
+          "low": 0.625614,
+          "high": 0.709455
+        },
+        "header_accuracy": {
+          "value": 0.681749,
+          "low": 0.655686,
+          "high": 0.706039
+        },
+        "rows_f1": {
+          "value": 0.781955,
+          "low": 0.734348,
+          "high": 0.82442
+        },
+        "text_anls": {
+          "value": 0.731191,
+          "low": 0.693501,
+          "high": 0.764383
+        },
+        "doc_type_accuracy": {
+          "value": 0.86,
+          "low": 0.82,
+          "high": 0.896667
+        },
+        "extracted": {
+          "value": 0.963333,
+          "low": 0.94,
+          "high": 0.983333
+        },
+        "silent_error": {
+          "value": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "ece": {
+          "value": 0.122917,
+          "low": 0.10823,
+          "high": 0.14038
+        },
+        "sec_per_page": {
+          "value": 28.182939,
+          "low": 26.469212,
+          "high": 30.114922
+        }
+      },
+      "levels": {
+        "clean": {
+          "documents": 100,
+          "doc_ok": {
+            "value": 0.16,
+            "low": 0.09,
+            "high": 0.24
+          },
+          "cells_f1": {
+            "value": 0.778887,
+            "low": 0.711402,
+            "high": 0.834428
+          },
+          "header_accuracy": {
+            "value": 0.769057,
+            "low": 0.739417,
+            "high": 0.798772
+          },
+          "rows_f1": {
+            "value": 0.880407,
+            "low": 0.810493,
+            "high": 0.934307
+          },
+          "text_anls": {
+            "value": 0.8451,
+            "low": 0.801573,
+            "high": 0.884609
+          },
+          "doc_type_accuracy": {
+            "value": 0.87,
+            "low": 0.8,
+            "high": 0.93
+          },
+          "silent_error": {
+            "value": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "ece": {
+            "value": 0.14577,
+            "low": 0.115789,
+            "high": 0.176854
+          },
+          "sec_per_page": {
+            "value": 28.036009,
+            "low": 24.726092,
+            "high": 31.543533
+          }
+        },
+        "photo": {
+          "documents": 100,
+          "doc_ok": {
+            "value": 0.05,
+            "low": 0.01,
+            "high": 0.1
+          },
+          "cells_f1": {
+            "value": 0.492913,
+            "low": 0.41617,
+            "high": 0.57031
+          },
+          "header_accuracy": {
+            "value": 0.582474,
+            "low": 0.534073,
+            "high": 0.626909
+          },
+          "rows_f1": {
+            "value": 0.608696,
+            "low": 0.525786,
+            "high": 0.69395
+          },
+          "text_anls": {
+            "value": 0.590334,
+            "low": 0.524628,
+            "high": 0.657615
+          },
+          "doc_type_accuracy": {
+            "value": 0.81,
+            "low": 0.73,
+            "high": 0.88
+          },
+          "silent_error": {
+            "value": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "ece": {
+            "value": 0.167331,
+            "low": 0.147504,
+            "high": 0.189963
+          },
+          "sec_per_page": {
+            "value": 28.651556,
+            "low": 25.966531,
+            "high": 31.552069
+          }
+        },
+        "scan": {
+          "documents": 100,
+          "doc_ok": {
+            "value": 0.13,
+            "low": 0.07,
+            "high": 0.2
+          },
+          "cells_f1": {
+            "value": 0.725338,
+            "low": 0.652674,
+            "high": 0.77489
+          },
+          "header_accuracy": {
+            "value": 0.692351,
+            "low": 0.648558,
+            "high": 0.733977
+          },
+          "rows_f1": {
+            "value": 0.847861,
+            "low": 0.773348,
+            "high": 0.900433
+          },
+          "text_anls": {
+            "value": 0.755717,
+            "low": 0.69817,
+            "high": 0.806424
+          },
+          "doc_type_accuracy": {
+            "value": 0.9,
+            "low": 0.84,
+            "high": 0.96
+          },
+          "silent_error": {
+            "value": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "ece": {
+            "value": 0.121265,
+            "low": 0.101018,
+            "high": 0.154838
+          },
+          "sec_per_page": {
+            "value": 27.847991,
+            "low": 24.861105,
+            "high": 30.930321
+          }
+        }
+      },
+      "performance": {
+        "documents_timed": 300,
+        "pages": 343,
+        "seconds_total": 9666.7,
+        "seconds_per_doc_mean": 32.22,
+        "seconds_per_doc_median": 23.65,
+        "seconds_per_page_median": 23.38,
+        "seconds_per_page_p90": 41.58,
+        "seconds_per_page_max": 83.28,
+        "peak_vram_mib_max": 2463,
+        "peak_vram_mib_median": 2461,
+        "prompt_tokens": 564493,
+        "completion_tokens": 423446
+      },
+      "placement": {
+        "vram_share_median": 1.0,
+        "vram_share_min": 1.0,
+        "size_gib": 1.62
+      },
+      "vs_best": {
+        "common_documents": 100,
+        "doc_ok": {
+          "a": 0.38,
+          "b": 0.16,
+          "diff": -0.22,
+          "low": -0.34,
+          "high": -0.11,
+          "p_value": 0.0
+        },
+        "cells_f1": {
+          "a": 0.926507,
+          "b": 0.778887,
+          "diff": -0.14762,
+          "low": -0.217501,
+          "high": -0.08847,
+          "p_value": 0.0
+        },
+        "mcnemar_doc_ok": {
+          "a_only": 31,
+          "b_only": 9,
+          "statistic": 11.025,
+          "p_value": 0.000899,
+          "method": "χ² с поправкой Йейтса"
+        }
+      }
+    },
+    {
+      "cell": "q2q4__ocr",
+      "model": "q2q4",
+      "tag": "qwen3.5:2b-q4_K_M",
+      "path": "ocr",
+      "items": 300,
+      "overall": {
+        "doc_ok": {
+          "value": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "cells_f1": {
+          "value": 0.008573,
+          "low": 0.004329,
+          "high": 0.013424
+        },
+        "header_accuracy": {
+          "value": 0.463271,
+          "low": 0.430579,
+          "high": 0.494278
+        },
+        "rows_f1": {
+          "value": 0.013343,
+          "low": 0.006864,
+          "high": 0.020587
+        },
+        "text_anls": {
+          "value": 0.226507,
+          "low": 0.206821,
+          "high": 0.246792
+        },
+        "doc_type_accuracy": {
+          "value": 0.64,
+          "low": 0.589917,
+          "high": 0.693333
+        },
+        "extracted": {
+          "value": 0.916667,
+          "low": 0.883333,
+          "high": 0.946667
+        },
+        "silent_error": {
+          "value": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "ece": {
+          "value": 0.1715,
+          "low": 0.156497,
+          "high": 0.186857
+        },
+        "sec_per_page": {
+          "value": 18.033129,
+          "low": 16.255311,
+          "high": 20.033367
+        }
+      },
+      "levels": {
+        "clean": {
+          "documents": 100,
+          "doc_ok": {
+            "value": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "cells_f1": {
+            "value": 0.015017,
+            "low": 0.006349,
+            "high": 0.025786
+          },
+          "header_accuracy": {
+            "value": 0.623377,
+            "low": 0.576869,
+            "high": 0.667801
+          },
+          "rows_f1": {
+            "value": 0.023085,
+            "low": 0.009889,
+            "high": 0.038884
+          },
+          "text_anls": {
+            "value": 0.300643,
+            "low": 0.265995,
+            "high": 0.341503
+          },
+          "doc_type_accuracy": {
+            "value": 0.64,
+            "low": 0.54,
+            "high": 0.73
+          },
+          "silent_error": {
+            "value": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "ece": {
+            "value": 0.157139,
+            "low": 0.128674,
+            "high": 0.186268
+          },
+          "sec_per_page": {
+            "value": 20.892182,
+            "low": 17.950244,
+            "high": 24.278923
+          }
+        },
+        "photo": {
+          "documents": 100,
+          "doc_ok": {
+            "value": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "cells_f1": {
+            "value": 0.006269,
+            "low": 0.0,
+            "high": 0.015744
+          },
+          "header_accuracy": {
+            "value": 0.230241,
+            "low": 0.187916,
+            "high": 0.272575
+          },
+          "rows_f1": {
+            "value": 0.009501,
+            "low": 0.0,
+            "high": 0.023393
+          },
+          "text_anls": {
+            "value": 0.118352,
+            "low": 0.094057,
+            "high": 0.144547
+          },
+          "doc_type_accuracy": {
+            "value": 0.51,
+            "low": 0.41,
+            "high": 0.61
+          },
+          "silent_error": {
+            "value": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "ece": {
+            "value": 0.205836,
+            "low": 0.183218,
+            "high": 0.229611
+          },
+          "sec_per_page": {
+            "value": 15.671282,
+            "low": 13.100395,
+            "high": 18.691253
+          }
+        },
+        "scan": {
+          "documents": 100,
+          "doc_ok": {
+            "value": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "cells_f1": {
+            "value": 0.003798,
+            "low": 0.0,
+            "high": 0.008792
+          },
+          "header_accuracy": {
+            "value": 0.533144,
+            "low": 0.490532,
+            "high": 0.57209
+          },
+          "rows_f1": {
+            "value": 0.006645,
+            "low": 0.0,
+            "high": 0.015284
+          },
+          "text_anls": {
+            "value": 0.258164,
+            "low": 0.223036,
+            "high": 0.298876
+          },
+          "doc_type_accuracy": {
+            "value": 0.77,
+            "low": 0.68,
+            "high": 0.85
+          },
+          "silent_error": {
+            "value": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "ece": {
+            "value": 0.165707,
+            "low": 0.142136,
+            "high": 0.187913
+          },
+          "sec_per_page": {
+            "value": 17.701304,
+            "low": 14.882544,
+            "high": 21.345851
+          }
+        }
+      },
+      "performance": {
+        "documents_timed": 299,
+        "pages": 342,
+        "seconds_total": 6167.3,
+        "seconds_per_doc_mean": 20.63,
+        "seconds_per_doc_median": 15.43,
+        "seconds_per_page_median": 14.79,
+        "seconds_per_page_p90": 25.44,
+        "seconds_per_page_max": 86.34,
+        "peak_vram_mib_max": 2463,
+        "peak_vram_mib_median": 2463,
+        "prompt_tokens": 324843,
+        "completion_tokens": 273067
+      },
+      "placement": {
+        "vram_share_median": 1.0,
+        "vram_share_min": 1.0,
+        "size_gib": 1.62
+      },
+      "vs_best": {
+        "common_documents": 100,
+        "doc_ok": {
+          "a": 0.38,
+          "b": 0.0,
+          "diff": -0.38,
+          "low": -0.48,
+          "high": -0.29,
+          "p_value": 0.0
+        },
+        "cells_f1": {
+          "a": 0.926507,
+          "b": 0.015017,
+          "diff": -0.91149,
+          "low": -0.931764,
+          "high": -0.888213,
+          "p_value": 0.0
+        },
+        "mcnemar_doc_ok": {
+          "a_only": 38,
+          "b_only": 0,
+          "statistic": 36.0263,
+          "p_value": 0.0,
+          "method": "χ² с поправкой Йейтса"
+        }
+      }
+    },
+    {
+      "cell": "q2q8__text",
+      "model": "q2q8",
+      "tag": "qwen3.5:2b-q8_0",
+      "path": "text",
+      "items": 300,
+      "overall": {
+        "doc_ok": {
+          "value": 0.416667,
+          "low": 0.356667,
+          "high": 0.473333
+        },
+        "cells_f1": {
+          "value": 0.93289,
+          "low": 0.921128,
+          "high": 0.944515
+        },
+        "header_accuracy": {
+          "value": 0.822605,
+          "low": 0.806586,
+          "high": 0.837794
+        },
+        "rows_f1": {
+          "value": 0.989963,
+          "low": 0.98324,
+          "high": 0.995694
+        },
+        "text_anls": {
+          "value": 0.927762,
+          "low": 0.915769,
+          "high": 0.939177
+        },
+        "doc_type_accuracy": {
+          "value": 0.716667,
+          "low": 0.666667,
+          "high": 0.766667
+        },
+        "extracted": {
+          "value": 1.0,
+          "low": 1.0,
+          "high": 1.0
+        },
+        "silent_error": {
+          "value": 0.22,
+          "low": 0.176667,
+          "high": 0.266667
+        },
+        "ece": {
+          "value": 0.037005,
+          "low": 0.029351,
+          "high": 0.044949
+        },
+        "sec_per_page": {
+          "value": 42.300898,
+          "low": 40.10038,
+          "high": 44.44043
+        }
+      },
+      "levels": {
+        "clean": {
+          "documents": 300,
+          "doc_ok": {
+            "value": 0.416667,
+            "low": 0.356667,
+            "high": 0.473333
+          },
+          "cells_f1": {
+            "value": 0.93289,
+            "low": 0.921128,
+            "high": 0.944515
+          },
+          "header_accuracy": {
+            "value": 0.822605,
+            "low": 0.806586,
+            "high": 0.837794
+          },
+          "rows_f1": {
+            "value": 0.989963,
+            "low": 0.98324,
+            "high": 0.995694
+          },
+          "text_anls": {
+            "value": 0.927762,
+            "low": 0.915769,
+            "high": 0.939177
+          },
+          "doc_type_accuracy": {
+            "value": 0.716667,
+            "low": 0.666667,
+            "high": 0.766667
+          },
+          "silent_error": {
+            "value": 0.22,
+            "low": 0.176667,
+            "high": 0.266667
+          },
+          "ece": {
+            "value": 0.037005,
+            "low": 0.029351,
+            "high": 0.044949
+          },
+          "sec_per_page": {
+            "value": 42.300898,
+            "low": 40.10038,
+            "high": 44.44043
+          }
+        }
+      },
+      "performance": {
+        "documents_timed": 300,
+        "pages": 343,
+        "seconds_total": 14509.2,
+        "seconds_per_doc_mean": 48.36,
+        "seconds_per_doc_median": 40.12,
+        "seconds_per_page_median": 36.69,
+        "seconds_per_page_p90": 66.86,
+        "seconds_per_page_max": 138.4,
+        "peak_vram_mib_max": 2557,
+        "peak_vram_mib_median": 2553,
+        "prompt_tokens": 490609,
+        "completion_tokens": 332231
+      },
+      "placement": {
+        "vram_share_median": 0.629,
+        "vram_share_min": 0.629,
+        "size_gib": 2.82
+      },
+      "vs_best": null
+    },
+    {
+      "cell": "q2q8__vision",
+      "model": "q2q8",
+      "tag": "qwen3.5:2b-q8_0",
+      "path": "vision",
+      "items": 300,
+      "overall": {
+        "doc_ok": {
+          "value": 0.093333,
+          "low": 0.06,
+          "high": 0.126667
+        },
+        "cells_f1": {
+          "value": 0.687215,
+          "low": 0.646158,
+          "high": 0.726689
+        },
+        "header_accuracy": {
+          "value": 0.698788,
+          "low": 0.675088,
+          "high": 0.721727
+        },
+        "rows_f1": {
+          "value": 0.791363,
+          "low": 0.746951,
+          "high": 0.831393
+        },
+        "text_anls": {
+          "value": 0.736851,
+          "low": 0.698388,
+          "high": 0.770113
+        },
+        "doc_type_accuracy": {
+          "value": 0.873333,
+          "low": 0.836667,
+          "high": 0.91
+        },
+        "extracted": {
+          "value": 0.963333,
+          "low": 0.94,
+          "high": 0.983333
+        },
+        "silent_error": {
+          "value": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "ece": {
+          "value": 0.103977,
+          "low": 0.090964,
+          "high": 0.124091
+        },
+        "sec_per_page": {
+          "value": 53.119295,
+          "low": 49.698767,
+          "high": 56.823395
+        }
+      },
+      "levels": {
+        "clean": {
+          "documents": 100,
+          "doc_ok": {
+            "value": 0.17,
+            "low": 0.1,
+            "high": 0.25
+          },
+          "cells_f1": {
+            "value": 0.812899,
+            "low": 0.753297,
+            "high": 0.860486
+          },
+          "header_accuracy": {
+            "value": 0.768492,
+            "low": 0.737339,
+            "high": 0.797307
+          },
+          "rows_f1": {
+            "value": 0.890399,
+            "low": 0.832431,
+            "high": 0.937231
+          },
+          "text_anls": {
+            "value": 0.845824,
+            "low": 0.805014,
+            "high": 0.88285
+          },
+          "doc_type_accuracy": {
+            "value": 0.86,
+            "low": 0.79,
+            "high": 0.92
+          },
+          "silent_error": {
+            "value": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "ece": {
+            "value": 0.127713,
+            "low": 0.099075,
+            "high": 0.158241
+          },
+          "sec_per_page": {
+            "value": 49.83082,
+            "low": 45.187799,
+            "high": 54.856314
+          }
+        },
+        "photo": {
+          "documents": 100,
+          "doc_ok": {
+            "value": 0.02,
+            "low": 0.0,
+            "high": 0.05
+          },
+          "cells_f1": {
+            "value": 0.489704,
+            "low": 0.418083,
+            "high": 0.565622
+          },
+          "header_accuracy": {
+            "value": 0.611684,
+            "low": 0.562123,
+            "high": 0.655982
+          },
+          "rows_f1": {
+            "value": 0.599821,
+            "low": 0.517946,
+            "high": 0.68543
+          },
+          "text_anls": {
+            "value": 0.572193,
+            "low": 0.505292,
+            "high": 0.646181
+          },
+          "doc_type_accuracy": {
+            "value": 0.82,
+            "low": 0.75,
+            "high": 0.89
+          },
+          "silent_error": {
+            "value": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "ece": {
+            "value": 0.16802,
+            "low": 0.142097,
+            "high": 0.194435
+          },
+          "sec_per_page": {
+            "value": 55.330062,
+            "low": 49.200707,
+            "high": 61.751463
+          }
+        },
+        "scan": {
+          "documents": 100,
+          "doc_ok": {
+            "value": 0.09,
+            "low": 0.04,
+            "high": 0.15
+          },
+          "cells_f1": {
+            "value": 0.744149,
+            "low": 0.688715,
+            "high": 0.791141
+          },
+          "header_accuracy": {
+            "value": 0.715014,
+            "low": 0.676078,
+            "high": 0.750295
+          },
+          "rows_f1": {
+            "value": 0.867925,
+            "low": 0.818424,
+            "high": 0.907549
+          },
+          "text_anls": {
+            "value": 0.788792,
+            "low": 0.745934,
+            "high": 0.83064
+          },
+          "doc_type_accuracy": {
+            "value": 0.94,
+            "low": 0.89,
+            "high": 0.98
+          },
+          "silent_error": {
+            "value": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "ece": {
+            "value": 0.117875,
+            "low": 0.09521,
+            "high": 0.148244
+          },
+          "sec_per_page": {
+            "value": 54.12107,
+            "low": 48.265003,
+            "high": 61.009988
+          }
+        }
+      },
+      "performance": {
+        "documents_timed": 298,
+        "pages": 339,
+        "seconds_total": 18007.4,
+        "seconds_per_doc_mean": 60.43,
+        "seconds_per_doc_median": 43.38,
+        "seconds_per_page_median": 43.19,
+        "seconds_per_page_p90": 79.91,
+        "seconds_per_page_max": 146.51,
+        "peak_vram_mib_max": 2615,
+        "peak_vram_mib_median": 2615,
+        "prompt_tokens": 557901,
+        "completion_tokens": 397586
+      },
+      "placement": {
+        "vram_share_median": 0.629,
+        "vram_share_min": 0.629,
+        "size_gib": 2.82
+      },
+      "vs_best": {
+        "common_documents": 100,
+        "doc_ok": {
+          "a": 0.38,
+          "b": 0.17,
+          "diff": -0.21,
+          "low": -0.33,
+          "high": -0.1,
+          "p_value": 0.0
+        },
+        "cells_f1": {
+          "a": 0.926507,
+          "b": 0.812899,
+          "diff": -0.113607,
+          "low": -0.17055,
+          "high": -0.061869,
+          "p_value": 0.0
+        },
+        "mcnemar_doc_ok": {
+          "a_only": 29,
+          "b_only": 8,
+          "statistic": 10.8108,
+          "p_value": 0.001009,
+          "method": "χ² с поправкой Йейтса"
+        }
+      }
+    },
+    {
+      "cell": "q2q8__ocr",
+      "model": "q2q8",
+      "tag": "qwen3.5:2b-q8_0",
+      "path": "ocr",
+      "items": 300,
+      "overall": {
+        "doc_ok": {
+          "value": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "cells_f1": {
+          "value": 0.010494,
+          "low": 0.004882,
+          "high": 0.017627
+        },
+        "header_accuracy": {
+          "value": 0.482014,
+          "low": 0.448914,
+          "high": 0.512454
+        },
+        "rows_f1": {
+          "value": 0.017119,
+          "low": 0.008163,
+          "high": 0.028766
+        },
+        "text_anls": {
+          "value": 0.225974,
+          "low": 0.205936,
+          "high": 0.246792
+        },
+        "doc_type_accuracy": {
+          "value": 0.676667,
+          "low": 0.623333,
+          "high": 0.726667
+        },
+        "extracted": {
+          "value": 0.92,
+          "low": 0.886667,
+          "high": 0.95
+        },
+        "silent_error": {
+          "value": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "ece": {
+          "value": 0.16325,
+          "low": 0.14848,
+          "high": 0.178366
+        },
+        "sec_per_page": {
+          "value": 33.271563,
+          "low": 30.243234,
+          "high": 36.822945
+        }
+      },
+      "levels": {
+        "clean": {
+          "documents": 100,
+          "doc_ok": {
+            "value": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "cells_f1": {
+            "value": 0.019834,
+            "low": 0.006563,
+            "high": 0.038307
+          },
+          "header_accuracy": {
+            "value": 0.653303,
+            "low": 0.613102,
+            "high": 0.694935
+          },
+          "rows_f1": {
+            "value": 0.033264,
+            "low": 0.011037,
+            "high": 0.063285
+          },
+          "text_anls": {
+            "value": 0.307536,
+            "low": 0.273058,
+            "high": 0.346475
+          },
+          "doc_type_accuracy": {
+            "value": 0.68,
+            "low": 0.59,
+            "high": 0.77
+          },
+          "silent_error": {
+            "value": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "ece": {
+            "value": 0.155427,
+            "low": 0.129924,
+            "high": 0.179419
+          },
+          "sec_per_page": {
+            "value": 40.866982,
+            "low": 35.391691,
+            "high": 47.049463
+          }
+        },
+        "photo": {
+          "documents": 100,
+          "doc_ok": {
+            "value": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "cells_f1": {
+            "value": 0.002633,
+            "low": 0.0,
+            "high": 0.006993
+          },
+          "header_accuracy": {
+            "value": 0.233677,
+            "low": 0.189527,
+            "high": 0.277912
+          },
+          "rows_f1": {
+            "value": 0.004756,
+            "low": 0.0,
+            "high": 0.012548
+          },
+          "text_anls": {
+            "value": 0.112913,
+            "low": 0.088158,
+            "high": 0.139225
+          },
+          "doc_type_accuracy": {
+            "value": 0.53,
+            "low": 0.43,
+            "high": 0.63
+          },
+          "silent_error": {
+            "value": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "ece": {
+            "value": 0.199166,
+            "low": 0.174128,
+            "high": 0.227947
+          },
+          "sec_per_page": {
+            "value": 29.667641,
+            "low": 23.636046,
+            "high": 37.409439
+          }
+        },
+        "scan": {
+          "documents": 100,
+          "doc_ok": {
+            "value": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "cells_f1": {
+            "value": 0.007496,
+            "low": 0.001409,
+            "high": 0.015993
+          },
+          "header_accuracy": {
+            "value": 0.555807,
+            "low": 0.512839,
+            "high": 0.594197
+          },
+          "rows_f1": {
+            "value": 0.011312,
+            "low": 0.002094,
+            "high": 0.025114
+          },
+          "text_anls": {
+            "value": 0.255156,
+            "low": 0.220113,
+            "high": 0.294894
+          },
+          "doc_type_accuracy": {
+            "value": 0.82,
+            "low": 0.74,
+            "high": 0.89
+          },
+          "silent_error": {
+            "value": 0.0,
+            "low": 0.0,
+            "high": 0.0
+          },
+          "ece": {
+            "value": 0.143606,
+            "low": 0.128249,
+            "high": 0.163743
+          },
+          "sec_per_page": {
+            "value": 29.60693,
+            "low": 26.355346,
+            "high": 33.321308
+          }
+        }
+      },
+      "performance": {
+        "documents_timed": 300,
+        "pages": 343,
+        "seconds_total": 11412.1,
+        "seconds_per_doc_mean": 38.04,
+        "seconds_per_doc_median": 29.14,
+        "seconds_per_page_median": 28.36,
+        "seconds_per_page_p90": 51.21,
+        "seconds_per_page_max": 190.5,
+        "peak_vram_mib_max": 2615,
+        "peak_vram_mib_median": 2615,
+        "prompt_tokens": 318777,
+        "completion_tokens": 256207
+      },
+      "placement": {
+        "vram_share_median": 0.629,
+        "vram_share_min": 0.629,
+        "size_gib": 2.82
+      },
+      "vs_best": {
+        "common_documents": 100,
+        "doc_ok": {
+          "a": 0.38,
+          "b": 0.0,
+          "diff": -0.38,
+          "low": -0.48,
+          "high": -0.29,
+          "p_value": 0.0
+        },
+        "cells_f1": {
+          "a": 0.926507,
+          "b": 0.019834,
+          "diff": -0.906673,
+          "low": -0.929395,
+          "high": -0.881082,
+          "p_value": 0.0
+        },
+        "mcnemar_doc_ok": {
+          "a_only": 38,
+          "b_only": 0,
+          "statistic": 36.0263,
+          "p_value": 0.0,
+          "method": "χ² с поправкой Йейтса"
+        }
+      }
+    }
+  ],
+  "best_quality": "q2q8__text",
+  "fastest_not_worse_than_best": "q2q4__text",
+  "skipped": [
+    {
+      "model": "q4q4",
+      "tag": "qwen3.5:4b-q4_K_M",
+      "paths": [
+        "text"
+      ],
+      "reason": "не помещается в VRAM: в памяти 3.62 ГиБ при контексте 8192, в VRAM 48% (нужно ≥ 98%), остальное ушло бы в CPU"
+    }
+  ],
+  "real": [],
+  "real_items_available": 0
+}

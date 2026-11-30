@@ -6,6 +6,7 @@ from rich.console import Console
 from docai import __version__
 from docai.augment.cli import augment
 from docai.dataset.cli import app as dataset_app
+from docai.demo import demo_command
 from docai.edo.cli import app as edo_app
 from docai.eval.cli import eval_command, eval_compare_command, eval_errors_command
 from docai.eval.matrix_cli import app as matrix_app
@@ -38,6 +39,7 @@ app.command(name="eval")(eval_command)
 app.command(name="eval-compare")(eval_compare_command)
 app.command(name="eval-errors")(eval_errors_command)
 app.command(name="ask")(ask_command)
+app.command(name="demo")(demo_command)
 
 
 @app.callback()

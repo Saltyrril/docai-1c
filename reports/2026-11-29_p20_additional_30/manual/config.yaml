@@ -1,0 +1,67 @@
+name: p20_additional_30
+seed: 2026
+n_resamples: 2000
+pipeline_config: configs/rag/pipeline.yaml
+questions: data/rag/questions.jsonl
+fragments: data/rag/fragments.jsonl
+manual_questions: data/rag/questions_additional_30.jsonl
+cache_dir: data/experiments/rag_eval/p20_additional_30
+report_dir: reports/2026-11-29_p20_additional_30
+ks:
+- 5
+- 10
+tuned_on: []
+audit_notes:
+- 30 вопросов подготовлены ассистентом до прогона. Независимость от авторства корпуса не обеспечена. Параметры конвейера
+  заморожены; исправления эталонов после просмотра ответов не допускаются без отдельной версии.
+- Четыре вопроса сравнения относятся к одной паре договоров; интервалы считаются по вопросам, но зависимость этих
+  вопросов может делать их оптимистичными.
+ablations:
+- name: bm25
+  label: Только BM25
+  mode: bm25
+  reranker: false
+  run:
+  - rag
+  - none
+  reuse_from: full
+- name: vector
+  label: Только векторы
+  mode: vector
+  reranker: false
+  run:
+  - rag
+  - none
+  reuse_from: full
+- name: hybrid
+  label: Гибрид (BM25 + векторы, RRF)
+  mode: hybrid
+  reranker: false
+  run:
+  - rag
+  - none
+  reuse_from: full
+- name: vector_rerank
+  label: Только векторы + реранкер
+  mode: vector
+  reranker: true
+  run:
+  - rag
+  - none
+  reuse_from: full
+- name: full
+  label: Гибрид + реранкер (конвейер P19)
+  mode: hybrid
+  reranker: true
+  run:
+  - rag
+  - none
+  - table
+- name: no_router
+  label: Гибрид + реранкер, без маршрутизатора SQL
+  mode: hybrid
+  reranker: true
+  router: false
+  run:
+  - table
+  reuse_from: full

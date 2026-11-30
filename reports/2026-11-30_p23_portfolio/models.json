@@ -1,0 +1,44 @@
+[
+  {
+    "model": "Qwen/Qwen3.5-2B",
+    "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+    "license": "apache-2.0",
+    "source": "https://huggingface.co/Qwen/Qwen3.5-2B"
+  },
+  {
+    "model": "Qwen/Qwen3.5-0.8B",
+    "revision": "2fc06364715b967f1860aea9cf38778875588b17",
+    "license": "apache-2.0",
+    "source": "https://huggingface.co/Qwen/Qwen3.5-0.8B"
+  },
+  {
+    "model": "unsloth/Qwen3.5-2B",
+    "revision": "fffbc0d8711cf87df6d1f97938c5e50ef94aadc7",
+    "license": "apache-2.0",
+    "source": "https://huggingface.co/unsloth/Qwen3.5-2B"
+  },
+  {
+    "model": "unsloth/Qwen3.5-0.8B",
+    "revision": "23c69c53358a07516b5827588b3fdb12ae78fd65",
+    "license": "apache-2.0",
+    "source": "https://huggingface.co/unsloth/Qwen3.5-0.8B"
+  },
+  {
+    "model": "Qwen/Qwen3-Embedding-0.6B",
+    "revision": "97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3",
+    "license": "apache-2.0",
+    "source": "https://huggingface.co/Qwen/Qwen3-Embedding-0.6B"
+  },
+  {
+    "model": "Qwen/Qwen3-Reranker-0.6B",
+    "revision": "e61197ed45024b0ed8a2d74b80b4d909f1255473",
+    "license": "apache-2.0",
+    "source": "https://huggingface.co/Qwen/Qwen3-Reranker-0.6B"
+  },
+  {
+    "model": "BAAI/bge-reranker-v2-m3",
+    "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+    "license": "apache-2.0",
+    "source": "https://huggingface.co/BAAI/bge-reranker-v2-m3"
+  }
+]

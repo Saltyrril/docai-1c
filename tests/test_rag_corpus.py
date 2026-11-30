@@ -273,6 +273,72 @@ def test_manual_template_is_valid(corpus: Corpus) -> None:
     assert result.total == 30 and not result.problems and not result.questions
 
 
+def test_additional_questions_have_sources_and_distinct_provenance(corpus: Corpus) -> None:
+    result = check_manual(Path("configs/rag/questions_additional_30.yaml"), corpus)
+    assert result.total == len(result.questions) == 30
+    assert not result.problems
+    assert len({q["question"] for q in result.questions}) == 30
+    assert {q["author"] for q in result.questions} == {"assistant"}
+    assert Counter(q["category"] for q in result.questions) == {
+        "simple_fact": 5,
+        "paraphrase": 5,
+        "multi_condition": 4,
+        "amendment_override": 4,
+        "comparison": 4,
+        "registry_aggregate": 4,
+        "no_answer": 4,
+    }
+    for question in result.questions:
+        assert keys_found(question["answer"], question["keys"]), question["id"]
+        if question["category"] == "registry_aggregate":
+            assert run_sql(corpus.registry, question["sql"])[0][0] == question["expected_value"]
+        if question["category"] == "amendment_override":
+            # Эталон включает и правку, и пункт о дате её вступления в силу.
+            assert len(question["sources"]) >= 2
+
+
+def test_manual_preserves_dataset_and_question_authorship(corpus: Corpus, tmp_path: Path) -> None:
+    path = tmp_path / "questions.yaml"
+    path.write_text(
+        json.dumps(
+            {
+                "author": "assistant",
+                "questions": [
+                    {"id": "A01", "category": "no_answer", "question": "Нет?", "answer": "Нет."},
+                    {
+                        "id": "A02",
+                        "category": "no_answer",
+                        "question": "Ещё?",
+                        "answer": "Нет.",
+                        "author": "owner",
+                    },
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    result = check_manual(path, corpus)
+    assert not result.problems
+    assert [q["author"] for q in result.questions] == ["assistant", "owner"]
+    # Старые файлы без метаданных сохраняют исходную семантику.
+    path.write_text(
+        json.dumps(
+            {
+                "questions": [
+                    {
+                        "id": "M01",
+                        "category": "no_answer",
+                        "question": "Нет?",
+                        "answer": "Нет.",
+                    }
+                ]
+            }
+        ),
+        encoding="utf-8",
+    )
+    assert check_manual(path, corpus).questions[0]["author"] == "owner"
+
+
 def test_manual_check_finds_fragments_and_errors(corpus: Corpus, tmp_path: Path) -> None:
     contract = corpus.bundles[0].doc
     fragment = contract.fact_fragment(F.PAYMENT)

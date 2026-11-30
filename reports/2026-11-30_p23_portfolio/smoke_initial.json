@@ -1,0 +1,31 @@
+{
+  "synthetic_upd.xml": {
+    "valid": true,
+    "route": "xml",
+    "seconds": 0.17,
+    "fields": 27,
+    "download_exists": true
+  },
+  "synthetic_upd.pdf": {
+    "valid": true,
+    "route": "text",
+    "seconds": 11.69,
+    "fields": 24,
+    "download_exists": true
+  },
+  "synthetic_scan.png": {
+    "valid": true,
+    "route": "vision",
+    "seconds": 7.9,
+    "fields": 25,
+    "download_exists": true
+  },
+  "rag": {
+    "question": "Какие условия оплаты в K-0001?",
+    "found": false,
+    "citation_count": 0,
+    "sources": [],
+    "seconds_including_index": 251.23,
+    "corpus": "data\\demo\\rag"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "date": "2026-11-30",
+  "branch": "portfolio-p23",
+  "commit": "4e1884893f56840dc0b13a5721cf10b04aeb4565",
+  "run_id": 46323666190,
+  "url": "https://github.com/Saltyrril/docai-1c/actions/runs/46323666190",
+  "conclusion": "success",
+  "python": "3.12.10",
+  "os": "Windows Server 2025",
+  "gpu_required": false,
+  "pytest": {"passed": 1112, "skipped": 0, "failed": 0, "duration_s": 167.61},
+  "ruff": "passed",
+  "clean_clone_startup_http": 200
+}
